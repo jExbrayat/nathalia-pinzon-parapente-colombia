@@ -1,0 +1,34 @@
+---
+/** Miembros del equipo: foto, nombre, descripción y redes. `cards`: ficha enmarcada y compacta, con la foto en retrato a la izquierda. */
+import IconLink from '@/components/IconLink.astro';
+import Photo from '@/components/Photo.astro';
+import type { TeamMember } from '@/data/team';
+import type { Locale } from '@/i18n/locales';
+
+interface Props {
+  members: readonly TeamMember[];
+  locale: Locale;
+  cards?: boolean;
+}
+const { members, locale, cards = false } = Astro.props;
+---
+<div class:list={['team', cards && 'team--cards']}>
+  {members.map(({ name, role, text, photo, social }) => (
+    <article class:list={['member', !cards && 'split']}>
+      {photo && (
+        <figure class={cards ? 'member__photo' : 'split__media'}>
+          <Photo id={photo} locale={locale} sizes={cards ? '(min-width: 40rem) 16rem, 8rem' : '(min-width: 56rem) min(40vw, 32rem), 100vw'} />
+        </figure>
+      )}
+      <div class="member__text stack">
+        <h3>{name}</h3>
+        <p class="lead">{role[locale]}. {text[locale]}</p>
+        {social && (
+          <div class="actions">
+            {social.map(({ icon, url, label }) => <IconLink icon={icon} href={url} label={label[locale]} />)}
+          </div>
+        )}
+      </div>
+    </article>
+  ))}
+</div>

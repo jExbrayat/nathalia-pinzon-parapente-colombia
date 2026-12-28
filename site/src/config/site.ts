@@ -14,8 +14,8 @@ export const site = {
   mapsUrl: 'https://maps.google.com/?cid=11655906378642440595',
   social: [
     { icon: 'instagram', label: '@parapente_colombia', url: 'https://www.instagram.com/parapente_colombia/' },
-    { icon: 'facebook', label: 'Facebook', url: 'https://www.facebook.com/parapenteencolombia' },
-    { icon: 'youtube', label: 'YouTube', url: 'https://www.youtube.com/channel/UC5TFiF76AeG8zMmo0ksM4fw' },
+    { icon: 'facebook', label: '@parapenteencolombia', url: 'https://www.facebook.com/parapenteencolombia' },
+    { icon: 'youtube', label: 'youtube.com/@parapente_colombia', url: 'https://www.youtube.com/@parapente_colombia' },
   ],
   /** Comptes personnels de la fondatrice. */
   founder: {

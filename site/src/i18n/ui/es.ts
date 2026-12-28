@@ -24,6 +24,7 @@ export const es = {
     giftFlight: 'Regalar este vuelo',
     seeSites: 'Ver todos los sitios',
     seeFaq: 'Ver todas las preguntas',
+    seeAbout: 'Conoce más sobre nosotros',
     seeWorkshop: 'Conocer el taller',
     more: 'Más información',
     whatsapp: 'Escribir por WhatsApp',
@@ -151,19 +152,6 @@ export const es = {
       'Nuestros pilotos tienen más de 10 años de experiencia y están certificados por la Federación Colombiana de Deportes Aéreos.',
     ],
     teamTitle: 'El equipo',
-    founderWebsite: 'Su sitio personal',
-    team: [
-      {
-        name: 'Nathalia Pinzón',
-        role: 'Fundadora, piloto e instructora profesional',
-        text: 'Campeona nacional de parapente de precisión y medalla de bronce mundial por equipos con la Selección Colombia en Serbia, en 2019.',
-      },
-      {
-        name: 'César Toro',
-        role: 'Técnico profesional del taller',
-        text: 'Revisa y repara parapentes en nuestro taller, y te recibe en el parque.',
-      },
-    ],
   },
   contact: {
     title: 'Hablemos de tu vuelo',

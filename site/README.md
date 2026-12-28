@@ -21,6 +21,7 @@ npm run preview                     # build + serveur Cloudflare local (en-tête
 | La FAQ, les avis | `src/data/faq.ts`, `src/data/reviews.ts` |
 | Un titre ou une description Google | `src/data/seo.ts` |
 | Téléphone, adresse, réseaux | `src/config/site.ts` |
+| Un membre de l'équipe | `src/data/team.ts` (`onHome: true` pour l'accueil) |
 | Une photo | `src/assets/images/` et `src/data/photos.ts` |
 | Couleurs, polices, espacements | `src/styles/tokens.css` |
 | Une URL de page | `src/i18n/routes.ts` (et `public/_redirects` pour l'ancienne) |
