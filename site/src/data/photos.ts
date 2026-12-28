@@ -6,6 +6,7 @@ import schoolBlueWing from '@/assets/images/escuela-control-vela-azul.jpg';
 import schoolCity from '@/assets/images/escuela-inflado-sobre-bucaramanga.jpg';
 import schoolValley from '@/assets/images/escuela-inflado-valle.jpg';
 import schoolWideSky from '@/assets/images/escuela-practica-cielo-amplio.jpg';
+import heartTandem from '@/assets/images/hero-biplaza-corazon-ruitoque.jpg';
 import tricolorWing from '@/assets/images/hero-vela-tricolor-santander.jpg';
 import shop from '@/assets/images/local-vitrina-y-bandera.jpg';
 import paramotor from '@/assets/images/paramotor-sobre-bucaramanga.jpg';
@@ -28,6 +29,14 @@ export interface PhotoData {
 }
 
 export const photos = {
+  heartTandem: {
+    src: heartTandem,
+    focus: '50% 12%',
+    alt: {
+      es: 'Piloto sonriente y pasajera que hace un corazón con las manos en un vuelo biplaza',
+      en: 'Smiling pilot and passenger making a heart with their hands on a tandem flight',
+    },
+  },
   tricolorWing: {
     src: tricolorWing,
     focus: '50% 38%',
