@@ -2,7 +2,7 @@
   // Site statique seul. Quand le backend arrivera : ajouter "main", un binding d'assets et
   // "run_worker_first": ["/api/*", "/admin*", "/webhooks/*"].
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "parapente-colombia",
+  "name": "nathalia-pinzon-parapente-colombia",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
   "preview_urls": false,
