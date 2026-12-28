@@ -85,6 +85,20 @@ Minimum 4,5:1 pour le texte. Combinaisons vérifiées :
 - **Fiche d'équipe** : photo en portrait à gauche ; à droite, nom, une phrase, réseaux.
 - **Réseaux** : logo en couleur suivi du compte court (`@parapente_colombia`). Logos seuls dans le bandeau du haut.
 
+## Cartes cadeaux
+
+Carte postale A6 couchée : image à gauche, texte à droite, logo en timbre. Dessin dans `site/src/scripts/gift-card-canvas.ts`, couleurs lues dans `tokens.css`.
+
+| Modèle | Côté texte | Côté image, sans photo |
+|---|---|---|
+| Clásica | Jaune, rayons en points, encre | Ciel et montagnes, voile tricolore |
+| Cumpleaños | Rose, rayons en points, blanc | Jaune, ballons et fanions |
+| Novia o novio | Ciel, titre rose foncé | Rose, cœur blanc |
+| Parcero o parcera | Blanc, titre rose | Cyan, deux voiles, frise de chiva |
+
+- Sans photo du client : un dessin. Jamais la photo d'un inconnu.
+- Avec sa photo : bords droits, sans cadre ni ombre. Seule exception, la découpe en cœur.
+
 ## Photos
 
 - De vraies photos de l'agence : passagers souriants, vol, paysages de Santander. Visages visibles.
@@ -100,8 +114,6 @@ En espagnol, on tutoie. Phrases courtes, chaleureuses et concrètes : « Vuela s
 1. Modifier `site/src/styles/tokens.css`. Ne pas écrire de couleur en dur dans les composants.
 2. Vérifier les contrastes, puis ouvrir `charte.html` et le site sur téléphone et ordinateur.
 3. Mettre à jour les tableaux ci-dessus et les captures.
-
-**Reste à faire :** les dessins des cartes cadeaux (`site/src/scripts/gift-card-canvas.ts`) ont leurs propres couleurs et gardent l'ancien bleu foncé.
 
 ## Aperçu du site
 

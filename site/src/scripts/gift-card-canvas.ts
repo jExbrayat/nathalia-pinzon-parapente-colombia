@@ -2,6 +2,7 @@
  * Dessine la carte cadeau dans un canvas. L'aperçu, les vignettes et l'image téléchargée
  * passent par cette seule fonction : le client reçoit exactement ce qu'il voit.
  */
+import softFontUrl from '@fontsource-variable/fraunces/files/fraunces-latin-soft-normal.woff2?url';
 import type { GiftDesignId } from '@/data/gift-cards';
 import type { Gesture } from './photo-editor';
 
@@ -36,25 +37,30 @@ export interface GiftCard {
   logo?: Picture;
 }
 
-const DISPLAY = '"Fraunces Variable", Georgia, serif';
+const DISPLAY = '"Fraunces Soft", "Fraunces Variable", Georgia, serif';
 const BODY = '"Hanken Grotesk Variable", system-ui, sans-serif';
-const COLORS = {
-  yellow: '#ffcb1f',
-  yellowStrong: '#f0b800',
-  red: '#cf2a1e',
-  blue: '#1a5f92',
-  deep: '#103a57',
-  night: '#0a2739',
-  white: '#fff',
-  paper: '#fffaf0',
-  blush: '#f9e3dd',
-  sky: '#e6f0f5',
-  skyStrong: '#c4dbe7',
-};
+/** Couleurs de la charte, lues dans src/styles/tokens.css : les changer là-bas suffit. */
+const tokens = getComputedStyle(document.documentElement);
+const token = (name: string): string => tokens.getPropertyValue(`--${name}`).trim();
+const [pink, pinkDeep, yellow, yellowStrong] = [token('pink'), token('pink-deep'), token('yellow'), token('yellow-strong')];
+const [cyan, sky, skyStrong, teal] = [token('cyan'), token('sky'), token('sky-strong'), token('teal')];
+const [plum, ink, white] = [token('plum'), token('ink'), token('white')];
+/** Bleu et rouge du drapeau : seulement pour la voile tricolore, comme le filet du pied de page. */
+const FLAG = { blue: '#1f6fff', red: '#f2273a' };
+
+/** Un canvas ignore `font-variation-settings` : on déclare donc une version déjà arrondie, tirée du même fichier. */
+async function loadSoftDisplay(): Promise<void> {
+  const descriptors = { weight: '600', variationSettings: '"SOFT" 100' } as FontFaceDescriptors;
+  document.fonts.add(await new FontFace('Fraunces Soft', `url(${softFontUrl})`, descriptors).load());
+}
 
 /** À attendre avant de dessiner : un canvas ne redessine pas quand une police arrive. */
 export const loadCardFonts = (): Promise<unknown> =>
-  Promise.all([document.fonts.load(`600 80px ${DISPLAY}`), document.fonts.load(`500 40px ${BODY}`)]);
+  Promise.all([
+    loadSoftDisplay().catch(() => {}),
+    document.fonts.load('600 80px "Fraunces Variable"'),
+    document.fonts.load(`500 40px ${BODY}`),
+  ]);
 
 export async function loadImage(src: string): Promise<HTMLImageElement> {
   const image = new Image();
@@ -168,6 +174,8 @@ interface Palette {
   rule: string;
   /** Fond autour du timbre, pour ses dentelures. */
   background: string;
+  /** Fond du timbre. */
+  stamp?: string;
 }
 
 /** Côté image, à gauche. Le côté écrit occupe le reste. */
@@ -176,9 +184,9 @@ const WRITING = { x: 700, w: CARD_WIDTH - 700 - 60 };
 const STAMP: Box = { x: CARD_WIDTH - 60 - 212, y: 56, w: 212, h: 170 };
 
 /** Timbre dentelé avec le logo, et son cachet. */
-function drawStamp(ctx: Ctx, logo: Picture | undefined, { background, text }: Palette): void {
+function drawStamp(ctx: Ctx, logo: Picture | undefined, { background, text, stamp = white }: Palette): void {
   const { x, y, w, h } = STAMP;
-  ctx.fillStyle = COLORS.white;
+  ctx.fillStyle = stamp;
   ctx.fillRect(x, y, w, h);
   ctx.fillStyle = background;
   ctx.beginPath();
@@ -262,7 +270,7 @@ function polygon(ctx: Ctx, color: string, points: readonly (readonly [number, nu
 }
 
 /** Rayons de soleil en points, repris du logo. */
-function drawRays(ctx: Ctx, { x, y, w, h }: Box): void {
+function drawRays(ctx: Ctx, { x, y, w, h }: Box, color: string): void {
   ctx.save();
   ctx.beginPath();
   ctx.rect(x, y, w, h);
@@ -274,7 +282,7 @@ function drawRays(ctx: Ctx, { x, y, w, h }: Box): void {
     ctx.arc(cx, cy, radius, (angle * Math.PI) / 180, ((angle + 15) * Math.PI) / 180);
   }
   ctx.clip();
-  ctx.fillStyle = COLORS.yellowStrong;
+  ctx.fillStyle = color;
   ctx.beginPath();
   for (let px = x; px < x + w; px += 24) {
     for (let py = y; py < y + h; py += 24) {
@@ -288,19 +296,19 @@ function drawRays(ctx: Ctx, { x, y, w, h }: Box): void {
 
 /** Guirlande de fanions. */
 function drawBunting(ctx: Ctx, y: number, sag: number, offset: number): void {
-  const colors = [COLORS.yellow, COLORS.white, COLORS.red, COLORS.yellow, COLORS.blue];
+  const colors = [pink, white, cyan, pink, plum];
   const height = (x: number) => y + sag * (1 - ((x - PANEL.w / 2) / (PANEL.w / 2)) ** 2);
   const width = 88;
   for (let index = -1; index * 108 < PANEL.w + 108; index++) {
     const x = index * 108 + offset;
     const [a, b] = [height(x), height(x + width)];
-    polygon(ctx, colors[(index + 5) % colors.length] ?? COLORS.yellow, [
+    polygon(ctx, colors[(index + 5) % colors.length] ?? pink, [
       [x, a],
       [x + width, b],
       [x + width / 2, (a + b) / 2 + 108],
     ]);
   }
-  ctx.strokeStyle = COLORS.white;
+  ctx.strokeStyle = ink;
   ctx.lineWidth = 5;
   ctx.beginPath();
   for (let x = 0; x <= PANEL.w; x += 20) ctx.lineTo(x, height(x));
@@ -309,7 +317,7 @@ function drawBunting(ctx: Ctx, y: number, sag: number, offset: number): void {
 
 /** Frise géométrique peinte, comme sur les chivas. */
 function drawChivaBand(ctx: Ctx, y: number, height: number): void {
-  ctx.fillStyle = COLORS.red;
+  ctx.fillStyle = pink;
   ctx.fillRect(0, y, PANEL.w, height);
   const step = 90;
   const middle = y + height / 2;
@@ -321,11 +329,11 @@ function drawChivaBand(ctx: Ctx, y: number, height: number): void {
         [x + step / 2, middle + (half * height) / step],
         [x + step / 2 - half, middle],
       ]);
-    diamond(45, COLORS.yellow);
-    diamond(28, COLORS.blue);
-    diamond(12, COLORS.white);
+    diamond(45, yellow);
+    diamond(28, plum);
+    diamond(12, white);
   }
-  ctx.fillStyle = COLORS.night;
+  ctx.fillStyle = ink;
   ctx.fillRect(0, y - 6, PANEL.w, 6);
   ctx.fillRect(0, y + height, PANEL.w, 6);
 }
@@ -413,7 +421,7 @@ function drawRidge(ctx: Ctx, color: string, bottom: number, heights: readonly nu
 }
 
 function drawBalloon(ctx: Ctx, x: number, y: number, radius: number, color: string, [tx, ty]: readonly [number, number]): void {
-  ctx.strokeStyle = COLORS.white;
+  ctx.strokeStyle = ink;
   ctx.lineWidth = 2.5;
   ctx.beginPath();
   ctx.moveTo(x, y + radius * 1.2);
@@ -426,7 +434,7 @@ function drawBalloon(ctx: Ctx, x: number, y: number, radius: number, color: stri
   polygon(ctx, color, [[x, y + radius * 1.12], [x - 11, y + radius * 1.36], [x + 11, y + radius * 1.36]]);
 }
 
-const TRICOLOR = [COLORS.yellow, COLORS.yellow, COLORS.yellow, COLORS.blue, COLORS.blue, COLORS.red, COLORS.red];
+const TRICOLOR = [yellow, yellow, yellow, FLAG.blue, FLAG.blue, FLAG.red, FLAG.red];
 
 interface Design {
   palette: Palette;
@@ -438,102 +446,89 @@ interface Design {
   pattern?(ctx: Ctx, box: Box): void;
 }
 
+/** Haut de la frise de la carte des parceros. */
+const CHIVA_TOP = 930;
+
 function fillPanel(ctx: Ctx, color: string): void {
   ctx.fillStyle = color;
   ctx.fillRect(PANEL.x, PANEL.y, PANEL.w, PANEL.h);
 }
 
-const { night, deep, blue, red, yellow, white, blush } = COLORS;
-
+/** Contrastes : titres et textes suivent les paires vérifiées de design/README.md. */
 const designs: Record<GiftDesignId, Design> = {
   classic: {
-    palette: { title: night, text: night, rule: night, background: yellow },
+    palette: { title: ink, text: ink, rule: ink, background: yellow },
     frame: PANEL,
-    pattern: drawRays,
+    pattern: (ctx, box) => drawRays(ctx, box, yellowStrong),
     panel(ctx, card) {
       if (card.photo) return drawCover(ctx, card.photo, this.frame, card.photoCrop);
-      fillPanel(ctx, COLORS.sky);
-      drawRidge(ctx, '#8fb6cc', PANEL.h, [760, 690, 730, 610, 680, 590, 670, 720]);
-      drawRidge(ctx, blue, PANEL.h, [820, 870, 790, 850, 890, 800, 760, 830]);
+      fillPanel(ctx, sky);
+      drawRidge(ctx, skyStrong, PANEL.h, [760, 690, 730, 610, 680, 590, 670, 720]);
+      drawRidge(ctx, cyan, PANEL.h, [820, 870, 790, 850, 890, 800, 760, 830]);
       // La mesa : un plateau, comme Ruitoque.
-      drawRidge(ctx, deep, PANEL.h, [900, 905, 912, 960, 985, 965, 990, 970]);
-      drawTandem(ctx, 320, 150, 560, TRICOLOR, night, [red, yellow]);
+      drawRidge(ctx, teal, PANEL.h, [900, 905, 912, 960, 985, 965, 990, 970]);
+      drawTandem(ctx, 320, 150, 560, TRICOLOR, ink, [pink, yellow]);
     },
   },
   birthday: {
-    palette: { title: yellow, text: white, rule: 'rgb(255 255 255 / 0.45)', background: deep },
+    palette: { title: white, text: white, rule: 'rgb(255 255 255 / 0.6)', background: pink },
     // La guirlande pend surtout au-dessus de la photo, pour ne pas cacher un visage.
     frame: { ...PANEL, y: 100, h: PANEL.h - 100 },
+    pattern: (ctx, box) => drawRays(ctx, box, pinkDeep),
     panel(ctx, card) {
-      fillPanel(ctx, blue);
+      fillPanel(ctx, yellow);
       if (card.photo) {
         drawCover(ctx, card.photo, this.frame, card.photoCrop);
       } else {
+        drawRays(ctx, PANEL, yellowStrong);
         const knot = [330, 742] as const;
-        drawBalloon(ctx, 110, 640, 60, red, knot);
-        drawBalloon(ctx, 214, 726, 52, yellow, knot);
-        drawBalloon(ctx, 92, 812, 48, COLORS.skyStrong, knot);
-        drawTandem(ctx, 350, 270, 540, [yellow, red, yellow, white, yellow, red, yellow], white, [yellow, red]);
+        drawBalloon(ctx, 110, 640, 60, pink, knot);
+        drawBalloon(ctx, 214, 726, 52, cyan, knot);
+        drawBalloon(ctx, 92, 812, 48, white, knot);
+        drawTandem(ctx, 350, 270, 540, [pink, white, pink, cyan, pink, white, pink], ink, [pink, white]);
       }
       drawBunting(ctx, 4, 36, 0);
     },
   },
   love: {
-    palette: { title: red, text: night, rule: red, background: blush },
+    palette: { title: pinkDeep, text: ink, rule: pink, background: sky },
     frame: { x: 44, y: 262, w: 552, h: 510 },
     panel(ctx, card) {
-      fillPanel(ctx, red);
+      fillPanel(ctx, pink);
       const heart = this.frame;
       ctx.save();
       heartPath(ctx, heart);
-      ctx.lineWidth = 24;
-      ctx.strokeStyle = white;
-      ctx.stroke();
       ctx.clip();
       if (card.photo) {
         drawCover(ctx, card.photo, heart, card.photoCrop);
       } else {
-        ctx.fillStyle = blush;
+        ctx.fillStyle = white;
         ctx.fillRect(heart.x, heart.y, heart.w, heart.h);
-        drawTandem(ctx, PANEL.w / 2, 370, 360, [red, white, red, white, red, white, red], night, [red, yellow]);
+        drawTandem(ctx, PANEL.w / 2, 370, 360, [pink, yellow, pink, yellow, pink, yellow, pink], ink, [pink, cyan]);
       }
       ctx.restore();
     },
   },
   friend: {
-    palette: { title: red, text: night, rule: night, background: COLORS.paper },
-    frame: { x: 79, y: 114, w: 482, h: 692 },
+    palette: { title: pink, text: ink, rule: ink, background: white, stamp: sky },
+    frame: { ...PANEL, h: CHIVA_TOP },
     panel(ctx, card) {
-      const band = 930;
-      fillPanel(ctx, blue);
       if (card.photo) {
-        // Photo collée de travers, comme un tirage papier.
-        const { x, y, w, h } = this.frame;
-        const border = 24;
-        ctx.save();
-        ctx.translate(x + w / 2, y + h / 2);
-        ctx.rotate(-0.045);
-        ctx.shadowColor = 'rgb(10 39 57 / 0.35)';
-        ctx.shadowBlur = 28;
-        ctx.shadowOffsetY = 10;
-        ctx.fillStyle = white;
-        ctx.fillRect(-w / 2 - border, -h / 2 - border, w + border * 2, h + border * 2);
-        ctx.shadowColor = 'transparent';
-        drawCover(ctx, card.photo, { x: -w / 2, y: -h / 2, w, h }, card.photoCrop);
-        ctx.restore();
+        drawCover(ctx, card.photo, this.frame, card.photoCrop);
       } else {
         // Deux parceros, deux voiles.
-        drawRidge(ctx, deep, band, [830, 780, 815, 740, 790, 850, 800, 760]);
+        fillPanel(ctx, cyan);
+        drawRidge(ctx, teal, CHIVA_TOP, [830, 780, 815, 740, 790, 850, 800, 760]);
         const wings = [
-          { x: 245, y: 80, width: 420, colors: [yellow, red, yellow, red, yellow], helmet: yellow },
-          { x: 440, y: 480, width: 330, colors: [white, yellow, white, yellow, white], helmet: red },
+          { x: 245, y: 80, width: 420, colors: [pink, yellow, pink, yellow, pink], helmet: pink },
+          { x: 440, y: 480, width: 330, colors: [white, plum, white, plum, white], helmet: yellow },
         ];
         for (const { x, y, width, colors, helmet } of wings) {
-          const [hx, hy] = drawWing(ctx, x, y, width, colors, white);
-          drawFlyer(ctx, hx, hy, width * 0.22, white, helmet);
+          const [hx, hy] = drawWing(ctx, x, y, width, colors, ink);
+          drawFlyer(ctx, hx, hy, width * 0.22, ink, helmet);
         }
       }
-      drawChivaBand(ctx, band, PANEL.h - band);
+      drawChivaBand(ctx, CHIVA_TOP, PANEL.h - CHIVA_TOP);
     },
   },
 };
