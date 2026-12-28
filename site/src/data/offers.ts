@@ -165,7 +165,7 @@ export const offers: readonly Offer[] = [
     route: 'site-san-gil',
     kind: 'site',
     booking: 'whatsapp',
-    photo: 'tricolorWing',
+    photo: 'heartTandem',
     name: { es: 'San Gil, Las Vueltas', en: 'San Gil, Las Vueltas' },
     summary: {
       es: 'Un vuelo sobre los cultivos de tabaco de Curití, cerca de San Gil.',

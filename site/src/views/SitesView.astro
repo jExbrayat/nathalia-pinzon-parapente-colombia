@@ -11,7 +11,7 @@ const { locale, routeId } = Astro.props;
 const ui = getUi(locale);
 ---
 <BaseLayout locale={locale} routeId={routeId}>
-  <PageHero locale={locale} routeId={routeId} title={ui.sites.title} intro={ui.sites.intro} photo="tricolorWing" />
+  <PageHero locale={locale} routeId={routeId} title={ui.sites.title} intro={ui.sites.intro} photo="heartTandem" />
   <section class="section">
     <div class="container"><OfferRates offers={offersOfKind('site')} locale={locale} /></div>
   </section>
