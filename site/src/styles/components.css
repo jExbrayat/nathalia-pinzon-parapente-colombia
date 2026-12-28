@@ -167,19 +167,6 @@
 }
 
 /* Agency networks: icons, then the account name. */
-.accounts {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0 var(--space-2);
-}
-
-.accounts__name {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--tap);
-}
-
 /* Phones only: strip of networks above the header. It scrolls away, the header stays. */
 .top-bar {
   font-size: var(--text-sm);
