@@ -26,8 +26,7 @@ const items = (['tandem', 'school', 'sites', 'gift', 'faq', 'contact'] as const)
 });
 ---
 <div class="top-bar on-cyan">
-  <div class="container top-bar__links">
-    <span>{ui.footer.follow}</span>
+  <div class="container top-bar__links" role="group" aria-label={ui.footer.follow}>
     {networks.map(({ icon, url }) => <IconLink icon={icon} href={url} label={networkNames[icon]} iconOnly />)}
   </div>
 </div>

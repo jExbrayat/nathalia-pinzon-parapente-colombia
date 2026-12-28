@@ -83,7 +83,7 @@ Minimum 4,5:1 pour le texte. Combinaisons vérifiées :
 - **Bouton à contour** (`.btn--line`) : alternative discrète à côté d'un bouton plein.
 - **Bouton vert** (`.btn--whatsapp`) : WhatsApp uniquement.
 - **Fiche d'équipe** : photo en portrait à gauche ; à droite, nom, une phrase, réseaux.
-- **Réseaux** : logo en couleur suivi du compte court (`@parapente_colombia`). Logos seuls dans le bandeau du haut.
+- **Réseaux** : logo en couleur suivi du compte court (`@parapente_colombia`). Dans le bandeau du haut : les trois logos seuls, répartis sur toute la largeur.
 
 ## Cartes cadeaux
 
