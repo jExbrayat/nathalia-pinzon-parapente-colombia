@@ -1644,6 +1644,23 @@ select.input {
   .member__text {
     grid-column: 2;
   }
+
+  /* Several people on the home page: one column each. */
+  .team--grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+    gap: var(--space-6);
+  }
+
+  .team--grid .member {
+    grid-template-columns: 1fr;
+    align-content: start;
+    gap: var(--space-5);
+  }
+
+  .team--grid .member__text {
+    grid-column: 1;
+  }
 }
 
 /* ==== Gift card ==== */

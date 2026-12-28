@@ -1,19 +1,15 @@
 ---
-import IconLink from '@/components/IconLink.astro';
 import InfoList from '@/components/InfoList.astro';
 import PageHero from '@/components/PageHero.astro';
-import Photo from '@/components/Photo.astro';
-import { site } from '@/config/site';
+import TeamMembers from '@/components/TeamMembers.astro';
+import { team } from '@/data/team';
 import { getUi } from '@/i18n';
 import { localizedPath } from '@/i18n/routes';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import type { PhotoId } from '@/data/photos';
 import type { ViewProps as Props } from './types';
 
 const { locale, routeId } = Astro.props;
 const ui = getUi(locale);
-// Photo de chaque membre, par nom. Un membre sans photo s'affiche en texte seul.
-const memberPhotos: Record<string, PhotoId> = { [site.founder.name]: 'teamNathalia' };
 ---
 <BaseLayout locale={locale} routeId={routeId}>
   <PageHero locale={locale} routeId={routeId} title={ui.about.title} crumb={ui.nav.about} intro={ui.about.intro} />
@@ -23,25 +19,7 @@ const memberPhotos: Record<string, PhotoId> = { [site.founder.name]: 'teamNathal
   <section class="section on-sky">
     <div class="container">
       <div class="section-head"><h2>{ui.about.teamTitle}</h2></div>
-      {ui.about.team.map(({ name, role, text }) => (
-        <article class="member split">
-          {memberPhotos[name] && (
-            <figure class="split__media">
-              <Photo id={memberPhotos[name]} locale={locale} sizes="(min-width: 56rem) min(40vw, 32rem), 100vw" />
-            </figure>
-          )}
-          <div class="member__text stack">
-            <h3>{name}</h3>
-            <p class="lead">{role}. {text}</p>
-            {name === site.founder.name && (
-              <div class="actions">
-                <IconLink icon="instagram" href={site.founder.instagram.url} label={site.founder.instagram.label} />
-                <IconLink icon="nathalia" href={site.founder.website} label={ui.about.founderWebsite} />
-              </div>
-            )}
-          </div>
-        </article>
-      ))}
+      <TeamMembers members={team} locale={locale} />
     </div>
   </section>
   <section class="section">

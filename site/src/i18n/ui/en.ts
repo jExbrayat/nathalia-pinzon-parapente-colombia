@@ -25,6 +25,7 @@ export const en: UiDictionary = {
     giftFlight: 'Gift this flight',
     seeSites: 'See all sites',
     seeFaq: 'See all questions',
+    seeAbout: 'Meet the team',
     seeWorkshop: 'Discover the workshop',
     more: 'Learn more',
     whatsapp: 'Message us on WhatsApp',
@@ -77,6 +78,8 @@ export const en: UiDictionary = {
       { value: '90%', label: 'of days in the year are flyable' },
       { value: '10 min', label: 'from Bucaramanga' },
     ],
+    aboutText:
+      'We are in love with free flight. Our pilots have over 10 years of experience and are certified by the Colombian Air Sports Federation.',
     flightsTitle: 'Choose your flight',
     flightsIntro:
       'Every flight includes a certified pilot, professional tandem gear and flight insurance. You choose the intensity: a smooth ride or one with maneuvers.',
@@ -152,19 +155,6 @@ export const en: UiDictionary = {
       'Our pilots have over 10 years of experience and are certified by the Colombian Air Sports Federation.',
     ],
     teamTitle: 'The team',
-    founderWebsite: 'Her personal website',
-    team: [
-      {
-        name: 'Nathalia Pinzón',
-        role: 'Founder, pilot and professional instructor',
-        text: 'National champion in accuracy paragliding, and world team bronze medalist with the Colombian national team in Serbia in 2019.',
-      },
-      {
-        name: 'César Toro',
-        role: 'Professional workshop technician',
-        text: 'Inspects and repairs paragliders in our workshop, and welcomes you at the park.',
-      },
-    ],
   },
   contact: {
     title: "Let's talk about your flight",

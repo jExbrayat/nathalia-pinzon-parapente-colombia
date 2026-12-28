@@ -28,7 +28,7 @@ Classé par impact sur le site.
 
 14. **RNT à jour** : le certificat en ligne (n° 26592) a expiré en 2019.
 15. **Équipe actuelle** : la liste date de 2018 et César Toro n'y figure pas.
-16. **Palmarès exact** : titres, années, et une biographie à jour.
+16. **Palmarès exact** : titres, années, et une biographie à jour.  Le site affiche « bronze mondial par équipe, Serbie 2019 » ; aucune source trouvée pour un titre de 2e mondiale.
 17. **Paiement par carte** : elle facture 5 % de commission aujourd'hui. En ligne, on avait prévu de l'intégrer au prix : d'accord ?
 18. **Email** : garder l'adresse Hotmail ou en créer une au nom du domaine ?
 19. **Logo original** (PNG transparent ou vectoriel) et une grande photo paysage de Ruitoque.

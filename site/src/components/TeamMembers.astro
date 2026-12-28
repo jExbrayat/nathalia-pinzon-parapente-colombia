@@ -1,0 +1,34 @@
+---
+/** Miembros del equipo: foto, nombre, descripción y redes. Una persona: foto al lado; varias en `grid`: columnas. */
+import IconLink from '@/components/IconLink.astro';
+import Photo from '@/components/Photo.astro';
+import type { TeamMember } from '@/data/team';
+import type { Locale } from '@/i18n/locales';
+
+interface Props {
+  members: readonly TeamMember[];
+  locale: Locale;
+  grid?: boolean;
+}
+const { members, locale, grid = false } = Astro.props;
+---
+<div class:list={['team', grid && members.length > 1 && 'team--grid']}>
+  {members.map(({ name, role, text, photo, social }) => (
+    <article class="member split">
+      {photo && (
+        <figure class="split__media">
+          <Photo id={photo} locale={locale} sizes="(min-width: 56rem) min(40vw, 32rem), 100vw" />
+        </figure>
+      )}
+      <div class="member__text stack">
+        <h3>{name}</h3>
+        <p class="lead">{role[locale]}. {text[locale]}</p>
+        {social && (
+          <div class="actions">
+            {social.map(({ icon, url, label }) => <IconLink icon={icon} href={url} label={label[locale]} />)}
+          </div>
+        )}
+      </div>
+    </article>
+  ))}
+</div>

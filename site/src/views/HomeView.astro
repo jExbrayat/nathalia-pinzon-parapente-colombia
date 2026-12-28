@@ -7,9 +7,11 @@ import JsonLd from '@/components/JsonLd.astro';
 import OfferRates from '@/components/OfferRates.astro';
 import Photo from '@/components/Photo.astro';
 import Reviews from '@/components/Reviews.astro';
+import TeamMembers from '@/components/TeamMembers.astro';
 import { featuredFaq } from '@/data/faq';
 import { offersOfKind } from '@/data/offers';
 import { photos } from '@/data/photos';
+import { team } from '@/data/team';
 import { getUi } from '@/i18n';
 import { bookingPath, localizedPath } from '@/i18n/routes';
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -32,6 +34,17 @@ const half = '(min-width: 56rem) min(40vw, 32rem), 100vw';
     </div>
     <div class="hero__media" style={`--focus-point:${photos.heartTandem.focus}`}>
       <Photo id="heartTandem" locale={locale} sizes="(min-width: 56rem) 55vw, 100vw" priority />
+    </div>
+  </section>
+
+  <section class="section on-sky">
+    <div class="container">
+      <div class="section-head">
+        <h2>{ui.nav.about}</h2>
+        <p class="lead">{ui.home.aboutText}</p>
+        <a class="link" href={localizedPath('about', locale)}>{ui.actions.seeAbout}</a>
+      </div>
+      <TeamMembers members={team.filter(({ onHome }) => onHome)} locale={locale} grid />
     </div>
   </section>
 
