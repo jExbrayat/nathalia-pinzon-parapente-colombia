@@ -32,13 +32,11 @@ export class GiftCardPreview {
   private readonly photoInput: HTMLInputElement;
   private readonly focusInput: HTMLInputElement;
   private readonly message: HTMLTextAreaElement;
-  private readonly defaultPhotos = new Map<string, Promise<HTMLImageElement>>();
   private suggestedMessage = '';
   private customPhoto?: Picture;
   private logo?: Picture;
   /** Une photo plus lente à lire ne doit pas remplacer un choix plus récent. */
   private photoRequest = 0;
-  private renderRequest = 0;
 
   constructor(private readonly order: OrderForm) {
     this.form = order.form;
@@ -49,16 +47,16 @@ export class GiftCardPreview {
     this.message = requireElement(this.form, 'textarea[name="message"]');
 
     this.suggestMessage();
-    this.form.addEventListener('input', () => void this.render());
+    this.form.addEventListener('input', () => this.render());
     this.form.addEventListener('change', ({ target }) => {
       if (!(target instanceof HTMLInputElement)) return;
       if (target.name === 'design') {
         this.suggestMessage();
-        void this.render();
+        this.render();
       }
       if (target === this.photoInput) void this.changePhoto();
     });
-    order.onChange = () => void this.render();
+    order.onChange = () => this.render();
     requireElement(this.form, '[data-photo-remove]').addEventListener('click', () => {
       this.photoInput.value = '';
       this.setPhoto(undefined);
@@ -86,25 +84,8 @@ export class GiftCardPreview {
         () => {},
       ),
     ]);
-    await this.render();
-    // Les vignettes chargent quatre photos : seulement quand on s'en approche.
-    const choices = requireElement(this.form, '[data-designs]');
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry?.isIntersecting) return;
-        observer.disconnect();
-        for (const input of choices.querySelectorAll<HTMLInputElement>('input')) void this.renderThumbnail(input);
-      },
-      { rootMargin: '200px' },
-    );
-    observer.observe(choices);
-  }
-
-  private defaultPhoto(input: HTMLInputElement): Promise<Picture | undefined> {
-    const src = input.dataset.photo ?? '';
-    const photo = this.defaultPhotos.get(src) ?? loadImage(src);
-    this.defaultPhotos.set(src, photo);
-    return photo.catch(() => undefined);
+    this.render();
+    for (const input of this.form.querySelectorAll<HTMLInputElement>('input[name="design"]')) this.renderThumbnail(input);
   }
 
   /** Change le message proposé, sauf si le client a écrit le sien. */
@@ -114,7 +95,7 @@ export class GiftCardPreview {
     this.suggestedMessage = suggestion;
   }
 
-  private card(input: HTMLInputElement, photo: Picture | undefined): GiftCard {
+  private card(input: HTMLInputElement): GiftCard {
     const { dataset } = this.root;
     const { seats, offerLabel } = this.order;
     const recipient = this.order.value('recipient') || dataset.recipientPlaceholder;
@@ -127,27 +108,22 @@ export class GiftCardPreview {
       message: this.order.value('message'),
       flight: `${offerLabel} · ${seats} ${seats === 1 ? dataset.flight : dataset.flights}`,
       validity: dataset.validity ?? '',
-      photo,
       logo: this.logo,
     };
   }
 
-  private async render(): Promise<void> {
-    const request = ++this.renderRequest;
-    const input = this.selected;
-    const photo = this.customPhoto ?? (await this.defaultPhoto(input));
-    if (request !== this.renderRequest) return;
-    const card = this.card(input, photo);
-    if (this.customPhoto) card.photoFocus = this.focusInput.valueAsNumber / 100;
+  private render(): void {
+    const card = this.card(this.selected);
+    card.photo = this.customPhoto;
+    card.photoFocus = this.focusInput.valueAsNumber / 100;
     drawGiftCard(this.canvas, card);
     const { title, recipient, message, sender, flight } = card;
     this.canvas.setAttribute('aria-label', [title, recipient, message, sender, flight].filter(Boolean).join('. '));
   }
 
-  private async renderThumbnail(input: HTMLInputElement): Promise<void> {
+  private renderThumbnail(input: HTMLInputElement): void {
     const canvas = input.parentElement?.querySelector('canvas');
-    const photo = await this.defaultPhoto(input);
-    if (canvas) drawGiftCard(canvas, { ...this.card(input, photo), message: input.dataset.message ?? '', sender: '' });
+    if (canvas) drawGiftCard(canvas, { ...this.card(input), message: input.dataset.message ?? '', sender: '' });
   }
 
   private async changePhoto(): Promise<void> {
@@ -177,7 +153,7 @@ export class GiftCardPreview {
     }
     const label = requireElement<HTMLElement>(this.form, '[data-photo-label]');
     label.textContent = (photo ? label.dataset.change : label.dataset.add) ?? '';
-    void this.render();
+    this.render();
   }
 
   private download(): void {

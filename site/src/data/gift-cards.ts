@@ -1,6 +1,5 @@
-/** Modèles de carte cadeau : textes et photo par défaut. Le dessin est dans src/scripts/gift-card-canvas.ts. */
+/** Modèles de carte cadeau : textes. Le dessin est dans src/scripts/gift-card-canvas.ts. */
 import type { Localized } from '@/i18n/locales';
-import type { PhotoId } from './photos';
 
 export type GiftDesignId = 'classic' | 'birthday' | 'love' | 'friend';
 
@@ -12,8 +11,6 @@ export interface GiftDesign {
   title: Localized<string>;
   /** Message proposé, modifiable par le client. */
   message: Localized<string>;
-  /** Photo affichée tant que le client n'ajoute pas la sienne. */
-  photo: PhotoId;
 }
 
 export const giftDesigns: readonly GiftDesign[] = [
@@ -25,7 +22,6 @@ export const giftDesigns: readonly GiftDesign[] = [
       es: 'Un vuelo en parapente sobre Ruitoque. Tú solo elige el día.',
       en: 'A paragliding flight over Ruitoque. All you have to do is pick the day.',
     },
-    photo: 'flightOpenArms',
   },
   {
     id: 'birthday',
@@ -35,7 +31,6 @@ export const giftDesigns: readonly GiftDesign[] = [
       es: 'Este año lo celebras volando. ¡Que lo disfrutes!',
       en: 'This year, you celebrate in the air. Enjoy every second!',
     },
-    photo: 'flightSmile',
   },
   {
     id: 'love',
@@ -45,7 +40,6 @@ export const giftDesigns: readonly GiftDesign[] = [
       es: 'Mi amor, contigo ya vivo en las nubes. Ahora te toca verlas de cerca.',
       en: 'My love, you already have my head in the clouds. Now go and see them up close.',
     },
-    photo: 'heartTandem',
   },
   {
     id: 'friend',
@@ -55,6 +49,5 @@ export const giftDesigns: readonly GiftDesign[] = [
       es: 'Nada de excusas, parce: el vuelo va por mi cuenta. ¡Hágale sin miedo!',
       en: 'No excuses, parce: this flight is on me. Just go for it!',
     },
-    photo: 'flightWave',
   },
 ];

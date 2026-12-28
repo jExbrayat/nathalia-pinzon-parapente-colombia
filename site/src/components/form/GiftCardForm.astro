@@ -31,7 +31,6 @@ const { form, gift } = getUi(locale);
         <TextField name="message" label={form.message} maxlength={220} multiline />
       </div>
     </fieldset>
-    <GiftCardPreview locale={locale} />
     <fieldset class="step">
       <legend>{form.details}</legend>
       <div class="form">
@@ -39,6 +38,7 @@ const { form, gift } = getUi(locale);
         {API_MODE !== 'off' && <LiveContactFields locale={locale} />}
       </div>
     </fieldset>
+    <GiftCardPreview locale={locale} />
   </div>
   <OrderSummary
     locale={locale}
