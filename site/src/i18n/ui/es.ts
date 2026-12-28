@@ -24,7 +24,7 @@ export const es = {
     giftFlight: 'Regalar este vuelo',
     seeSites: 'Ver todos los sitios',
     seeFaq: 'Ver todas las preguntas',
-    seeAbout: 'Conocer al equipo',
+    seeAbout: 'Conoce más sobre nosotros',
     seeWorkshop: 'Conocer el taller',
     more: 'Más información',
     whatsapp: 'Escribir por WhatsApp',
@@ -77,8 +77,6 @@ export const es = {
       { value: '90 %', label: 'de los días del año son volables' },
       { value: '10 min', label: 'desde Bucaramanga' },
     ],
-    aboutText:
-      'Somos amantes del vuelo libre. Nuestros pilotos tienen más de 10 años de experiencia y están certificados por la Federación Colombiana de Deportes Aéreos.',
     flightsTitle: 'Elige tu vuelo',
     flightsIntro:
       'Todos incluyen piloto certificado, equipo profesional biplaza y seguro de vuelo. Tú eliges la intensidad: un vuelo tranquilo o con maniobras.',

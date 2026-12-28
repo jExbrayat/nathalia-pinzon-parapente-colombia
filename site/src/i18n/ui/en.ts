@@ -25,7 +25,7 @@ export const en: UiDictionary = {
     giftFlight: 'Gift this flight',
     seeSites: 'See all sites',
     seeFaq: 'See all questions',
-    seeAbout: 'Meet the team',
+    seeAbout: 'More about us',
     seeWorkshop: 'Discover the workshop',
     more: 'Learn more',
     whatsapp: 'Message us on WhatsApp',
@@ -78,8 +78,6 @@ export const en: UiDictionary = {
       { value: '90%', label: 'of days in the year are flyable' },
       { value: '10 min', label: 'from Bucaramanga' },
     ],
-    aboutText:
-      'We are in love with free flight. Our pilots have over 10 years of experience and are certified by the Colombian Air Sports Federation.',
     flightsTitle: 'Choose your flight',
     flightsIntro:
       'Every flight includes a certified pilot, professional tandem gear and flight insurance. You choose the intensity: a smooth ride or one with maneuvers.',

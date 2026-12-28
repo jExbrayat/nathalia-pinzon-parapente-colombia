@@ -39,12 +39,11 @@ const half = '(min-width: 56rem) min(40vw, 32rem), 100vw';
 
   <section class="section on-sky">
     <div class="container">
-      <div class="section-head">
+      <div class="section-head section-head--tight">
         <h2>{ui.nav.about}</h2>
-        <p class="lead">{ui.home.aboutText}</p>
-        <a class="link" href={localizedPath('about', locale)}>{ui.actions.seeAbout}</a>
       </div>
-      <TeamMembers members={team.filter(({ onHome }) => onHome)} locale={locale} grid />
+      <TeamMembers members={team.filter(({ onHome }) => onHome)} locale={locale} cards />
+      <a class="link team__more" href={localizedPath('about', locale)}>{ui.actions.seeAbout}</a>
     </div>
   </section>
 
