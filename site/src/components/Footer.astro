@@ -5,6 +5,7 @@ import { site } from '@/config/site';
 import { getUi } from '@/i18n';
 import type { Locale } from '@/i18n/locales';
 import { bookingPath, localizedPath } from '@/i18n/routes';
+import AgencyAccounts from './AgencyAccounts.astro';
 import IconLink from './IconLink.astro';
 import WhatsAppLink from './WhatsAppLink.astro';
 
@@ -46,7 +47,7 @@ const explore = ['tandem', 'school', 'sites', 'workshop', 'about', 'contact'] as
       <div>
         <h3>{ui.footer.follow}</h3>
         <ul class="links">
-          {site.social.map(({ icon, label, url }) => <li><IconLink icon={icon} href={url} label={label} /></li>)}
+          <li><AgencyAccounts icons={['instagram', 'facebook', 'youtube']} /></li>
           <li><IconLink icon="instagram" href={site.founder.instagram.url} label={site.founder.instagram.label} /></li>
           <li><IconLink icon="nathalia" href={site.founder.website} label={site.founder.name} /></li>
         </ul>

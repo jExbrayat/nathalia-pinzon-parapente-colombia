@@ -6,6 +6,7 @@ import { getUi } from '@/i18n';
 import { LOCALES, localeMeta, type Locale } from '@/i18n/locales';
 import { bookingPath, localizedPath, type RouteId } from '@/i18n/routes';
 import { buildWhatsAppUrl } from '@/lib/whatsapp';
+import AgencyAccounts from './AgencyAccounts.astro';
 import IconLink from './IconLink.astro';
 import WhatsAppIcon from './WhatsAppIcon.astro';
 
@@ -15,7 +16,6 @@ interface Props {
 }
 const { locale, routeId } = Astro.props;
 const ui = getUi(locale);
-const facebook = site.social.find(({ icon }) => icon === 'facebook');
 const current = localizedPath(routeId, locale);
 const items = (['tandem', 'school', 'sites', 'gift', 'faq', 'contact'] as const).map((id) => {
   const href = localizedPath(id, locale);
@@ -25,8 +25,7 @@ const items = (['tandem', 'school', 'sites', 'gift', 'faq', 'contact'] as const)
 ---
 <div class="top-bar on-dark">
   <div class="container top-bar__links">
-    <IconLink icon="instagram" href={site.founder.instagram.url} label="Instagram" />
-    {facebook && <IconLink icon="facebook" href={facebook.url} label={facebook.label} />}
+    <AgencyAccounts icons={['instagram', 'facebook']} />
     <IconLink icon="nathalia" href={site.founder.website} label="Nathalia" />
   </div>
 </div>

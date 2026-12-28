@@ -19,14 +19,16 @@ interface Props {
   icon: keyof typeof paths | 'nathalia';
   href: string;
   label: string;
+  /** Logo seul : le texte reste lu par les lecteurs d'écran. */
+  iconOnly?: boolean;
 }
-const { icon, href, label } = Astro.props;
+const { icon, href, label, iconOnly = false } = Astro.props;
 ---
-<a class="icon-link" href={href}>
+<a class="icon-link" href={href} aria-label={iconOnly ? label : undefined} title={iconOnly ? label : undefined}>
   <span class={`icon-link__icon icon-link__icon--${icon}`} aria-hidden="true">
     {icon === 'nathalia'
       ? <Image src={nathalia} alt="" width={96} height={96} />
       : <svg viewBox="0 0 24 24" fill="currentColor"><path d={paths[icon]}></path></svg>}
   </span>
-  <span>{label}</span>
+  {!iconOnly && <span>{label}</span>}
 </a>
