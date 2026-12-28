@@ -25,7 +25,7 @@ const items = (['tandem', 'school', 'sites', 'gift', 'faq', 'contact'] as const)
   return { href, label: ui.nav[id], state } as const;
 });
 ---
-<div class="top-bar on-dark">
+<div class="top-bar on-cyan">
   <div class="container top-bar__links">
     <span>{ui.footer.follow}</span>
     {networks.map(({ icon, url }) => <IconLink icon={icon} href={url} label={networkNames[icon]} iconOnly />)}

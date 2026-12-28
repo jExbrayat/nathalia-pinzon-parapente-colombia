@@ -279,7 +279,7 @@ a:hover {
   z-index: calc(var(--z-header) + 1);
   padding: var(--space-3) var(--space-4);
   color: var(--white);
-  background: var(--blue-night);
+  background: var(--plum);
   transform: translateY(-110%);
 }
 

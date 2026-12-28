@@ -1,31 +1,33 @@
 /* Parapente Colombia: design tokens.
-   Colours come from the agency: tricolour wing and uniform (yellow, blue, red),
-   logo sky. The deep Andean blue comes from the validated mock-up. */
+   Palette inspired by BGD, the wings Nathalia flies: magenta and turquoise from
+   their brand; cyan, yellow and violet from their gliders. */
 :root {
   /* Brand */
-  --yellow: #ffcb1f;
-  --yellow-strong: #f0b800; /* hover, halftone on yellow */
-  --red: #cf2a1e; /* the sail in the logo: marks, never large areas */
-  --blue: #1a5f92; /* links, selected states */
-  --blue-deep: #103a57; /* dark surfaces */
-  --blue-night: #0a2739; /* footer */
-  --sky: #e6f0f5; /* light surfaces */
-  --sky-strong: #c4dbe7;
+  --yellow: #ffd400;
+  --yellow-strong: #ffb800; /* hover, halftone on yellow */
+  --pink: #e0007a; /* main brand surface, selected states, marks; white text 4.7:1 */
+  --pink-deep: #b80064; /* hover on pink */
+  --teal: #007565; /* links, 4.7:1 or more on white and sky */
+  --plum: #430c57; /* footer */
+  --cyan: #2cc9f0; /* bright strips, dark text only */
+  --sky: #cdf1fc; /* light surfaces */
+  --sky-strong: #8fdff7;
+  --sky-line: #7ccbe4; /* hairlines on sky */
 
   /* Neutrals */
   --white: #fff;
-  --ink: #14232e;
-  --ink-soft: #4a5a66; /* secondary text, 6.5:1 or more on white and sky */
-  --line: #d0dbe2; /* decorative hairlines */
-  --line-strong: #6f818d; /* control borders, 3:1 or more */
+  --ink: #2a1033;
+  --ink-soft: #5b4569; /* secondary text, 7:1 or more on white and sky */
+  --line: #e2d8e8; /* decorative hairlines */
+  --line-strong: #866f93; /* control borders, 3:1 or more */
 
   /* Roles: use these in components */
   --bg: var(--white);
   --text: var(--ink);
   --text-soft: var(--ink-soft);
   --rule: var(--line);
-  --link: var(--blue);
-  --focus: var(--blue);
+  --link: var(--teal);
+  --focus: var(--teal);
   --success: #226339;
   --success-bg: #e4f1e7;
   --error: #b01b1b;
@@ -70,7 +72,7 @@
   /* Shape: photos have square corners, controls are barely softened */
   --radius: 4px;
   --tap: 2.75rem; /* 44 px */
-  --shadow-float: 0 6px 20px rgb(10 39 57 / 0.22);
+  --shadow-float: 0 6px 20px rgb(67 12 87 / 0.22);
 
   /* Motion */
   --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
@@ -81,20 +83,27 @@
   --z-bar: 20;
 }
 
-/* Dark surfaces: put .on-dark on the section, children follow. */
+/* Strong surfaces: put .on-dark on the section, children follow. */
 .on-dark {
-  --bg: var(--blue-deep);
+  --bg: var(--pink);
   --text: #fff;
-  --text-soft: #c9dae4;
-  --rule: rgb(255 255 255 / 0.24);
+  --text-soft: #fff;
+  --rule: rgb(255 255 255 / 0.4);
   --link: #fff;
   --focus: var(--yellow);
   color: var(--text);
   background-color: var(--bg);
 }
 
+.on-cyan {
+  --bg: var(--cyan);
+  --link: var(--ink);
+  --focus: var(--ink);
+  background-color: var(--bg);
+}
+
 .on-sky {
   --bg: var(--sky);
-  --rule: #b9cedb;
+  --rule: var(--sky-line);
   background-color: var(--bg);
 }
