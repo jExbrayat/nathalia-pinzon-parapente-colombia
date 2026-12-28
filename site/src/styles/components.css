@@ -67,6 +67,18 @@
   font-size: var(--text-sm);
 }
 
+/* Icon only: same height as the button next to it. */
+.btn--square {
+  flex: none;
+  width: var(--tap);
+  padding: 0;
+}
+
+.btn--square svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
 .btn--block {
   width: 100%;
 }
@@ -211,6 +223,16 @@
 .site-header__logo img {
   width: auto;
   height: 3rem;
+}
+
+@media (max-width: 23rem) {
+  .site-header__bar {
+    gap: var(--space-2);
+  }
+
+  .site-header__logo img {
+    height: 2.5rem;
+  }
 }
 
 .menu-toggle {
@@ -1286,10 +1308,6 @@
   .has-bottom-bar .site-footer__legal {
     padding-bottom: 10rem;
   }
-
-  .has-bottom-bar .whatsapp-float {
-    bottom: calc(6.25rem + env(safe-area-inset-bottom));
-  }
 }
 
 @media (min-width: 60rem) {
@@ -1795,7 +1813,7 @@ select.input {
   flex-wrap: wrap;
   align-items: center;
   gap: 0 var(--space-5);
-  padding-block: var(--space-4) calc(var(--space-6) + 3.5rem);
+  padding-block: var(--space-4) var(--space-6);
   font-size: var(--text-sm);
   color: var(--text-soft);
   border-top: 1px solid var(--rule);
@@ -1829,44 +1847,11 @@ select.input {
   }
 }
 
-/* ==== WhatsApp ==== */
-
-.whatsapp-float {
-  position: fixed;
-  right: max(1rem, env(safe-area-inset-right));
-  bottom: calc(1rem + env(safe-area-inset-bottom));
-  z-index: var(--z-float);
-  display: grid;
-  place-items: center;
-  width: 3.5rem;
-  height: 3.5rem;
-  color: var(--whatsapp-ink);
-  background: var(--whatsapp);
-  border-radius: 50%;
-  box-shadow: var(--shadow-float);
-}
-
-.whatsapp-float:hover {
-  background: #1fbd5a;
-}
-
-.whatsapp-float:focus-visible {
-  outline-color: var(--white);
-  outline-offset: 0;
-  box-shadow: 0 0 0 7px var(--blue-night);
-}
-
-.whatsapp-float svg {
-  width: 1.875rem;
-  height: 1.875rem;
-}
-
 /* ==== Print: confirmation and gift card ==== */
 
 @media print {
   .site-header,
   .site-footer,
-  .whatsapp-float,
   .bottom-bar,
   .btn {
     display: none;

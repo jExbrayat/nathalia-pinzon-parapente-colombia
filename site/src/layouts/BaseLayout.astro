@@ -7,11 +7,9 @@ import '@/styles/components.css';
 import Footer from '@/components/Footer.astro';
 import Header from '@/components/Header.astro';
 import Seo from '@/components/Seo.astro';
-import WhatsAppIcon from '@/components/WhatsAppIcon.astro';
 import { getUi } from '@/i18n';
 import type { Locale } from '@/i18n/locales';
 import type { RouteId } from '@/i18n/routes';
-import { buildWhatsAppUrl } from '@/lib/whatsapp';
 
 interface Props {
   locale: Locale;
@@ -34,7 +32,6 @@ const ui = getUi(locale);
     <Header locale={locale} routeId={routeId} />
     <main id="main"><slot /></main>
     <Footer locale={locale} />
-    <a class="whatsapp-float" href={buildWhatsAppUrl(ui.whatsapp.hello)} aria-label={ui.actions.whatsapp}><WhatsAppIcon /></a>
     <script>
       import '@/scripts/site';
     </script>

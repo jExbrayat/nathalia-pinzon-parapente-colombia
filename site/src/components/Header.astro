@@ -5,7 +5,9 @@ import { site } from '@/config/site';
 import { getUi } from '@/i18n';
 import { LOCALES, localeMeta, type Locale } from '@/i18n/locales';
 import { bookingPath, localizedPath, type RouteId } from '@/i18n/routes';
+import { buildWhatsAppUrl } from '@/lib/whatsapp';
 import IconLink from './IconLink.astro';
+import WhatsAppIcon from './WhatsAppIcon.astro';
 
 interface Props {
   locale: Locale;
@@ -33,6 +35,7 @@ const items = (['tandem', 'school', 'sites', 'gift', 'faq', 'contact'] as const)
     <a class="site-header__logo" href={localizedPath('home', locale)}>
       <Image src={logo} alt={`${site.name}, ${ui.nav.home}`} width={120} densities={[1, 2]} loading="eager" />
     </a>
+    <a class="btn btn--small btn--square btn--whatsapp site-header__cta" href={buildWhatsAppUrl(ui.whatsapp.hello)} aria-label={ui.actions.whatsapp} title={ui.actions.whatsapp}><WhatsAppIcon /></a>
     {routeId !== 'book' && <a class="btn btn--small site-header__cta" href={bookingPath(locale)}>{ui.actions.book}</a>}
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label={ui.nav.menu}><span></span></button>
     <nav class="site-nav" id="site-nav" aria-label={ui.nav.label}>

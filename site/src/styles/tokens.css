@@ -79,7 +79,6 @@
   /* Layers */
   --z-header: 30;
   --z-bar: 20;
-  --z-float: 10;
 }
 
 /* Dark surfaces: put .on-dark on the section, children follow. */
