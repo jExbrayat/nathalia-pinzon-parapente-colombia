@@ -5,6 +5,7 @@ import {
   DEFAULT_CROP,
   drawGiftCard,
   loadCardFonts,
+  loadImage,
   moveCrop,
   type GiftCard,
   type Picture,
@@ -14,13 +15,6 @@ import { PhotoEditor } from './photo-editor';
 
 /** Une photo de téléphone est réduite à cette taille : bien assez pour la carte, et léger en mémoire. */
 const MAX_PHOTO_SIDE = 1600;
-
-async function loadImage(src: string): Promise<HTMLImageElement> {
-  const image = new Image();
-  image.src = src;
-  await image.decode();
-  return image;
-}
 
 async function readPhoto(file: File): Promise<Picture> {
   const bitmap = await createImageBitmap(file);

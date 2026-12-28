@@ -56,6 +56,13 @@ const COLORS = {
 export const loadCardFonts = (): Promise<unknown> =>
   Promise.all([document.fonts.load(`600 80px ${DISPLAY}`), document.fonts.load(`500 40px ${BODY}`)]);
 
+export async function loadImage(src: string): Promise<HTMLImageElement> {
+  const image = new Image();
+  image.src = src;
+  await image.decode();
+  return image;
+}
+
 type Ctx = CanvasRenderingContext2D;
 interface Box {
   x: number;

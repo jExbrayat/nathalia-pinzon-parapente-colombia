@@ -1,8 +1,9 @@
 ---
-import { Image } from 'astro:assets';
+/** Accès à la carte cadeau : trois vraies cartes postales, celle de devant invite à la personnaliser. */
+import { getImage } from 'astro:assets';
 import logo from '@/assets/images/logo-parapente-colombia-letras.png';
+import { giftDesigns, type GiftDesignId } from '@/data/gift-cards';
 import { getUi } from '@/i18n';
-import { offersOfKind } from '@/data/offers';
 import type { Locale } from '@/i18n/locales';
 import { localizedPath } from '@/i18n/routes';
 
@@ -11,7 +12,22 @@ interface Props {
 }
 const { locale } = Astro.props;
 const ui = getUi(locale);
-const flight = offersOfKind('tandem')[0];
+const { gift } = ui;
+const { src } = await getImage({ src: logo, width: 420 });
+const href = localizedPath('gift', locale);
+
+const blank = { message: '', recipient: '', sender: '', flight: '', validity: '' };
+const labels = { recipientLabel: gift.to, senderLabel: gift.from };
+const design = (id: GiftDesignId) => ({
+  design: id,
+  title: giftDesigns.find((item) => item.id === id)?.title[locale] ?? '',
+});
+/** De l'arrière vers l'avant. */
+const cards = [
+  { ...labels, ...blank, ...design('birthday') },
+  { ...labels, ...blank, ...design('love') },
+  { ...labels, ...blank, ...design('friend'), ...gift.sample },
+];
 ---
 <section class="gift">
   <div class="rays" aria-hidden="true"></div>
@@ -19,11 +35,14 @@ const flight = offersOfKind('tandem')[0];
     <div class="gift__text">
       <h2>{ui.home.giftTitle}</h2>
       <p class="lead">{ui.home.giftText}</p>
-      <a class="btn btn--dark" href={localizedPath('gift', locale)}>{ui.actions.gift}</a>
+      <a class="btn btn--dark" href={href}>{ui.actions.gift}</a>
     </div>
-    <div class="voucher" aria-hidden="true">
-      <div class="voucher__top"><span>{ui.gift.voucher}</span><Image src={logo} alt="" width={120} densities={[1, 2]} /></div>
-      <div><p class="voucher__name">{flight?.name[locale]}</p><p class="voucher__people"><span>Ruitoque · Santander</span></p></div>
-    </div>
+    {/* Le bouton mène déjà à la même page : ce lien illustré est ignoré par les lecteurs d'écran. */}
+    <a class="postcards" href={href} aria-hidden="true" tabindex="-1" data-postcards data-logo={src}>
+      {cards.map((card) => <canvas width="1110" height="788" data-card={JSON.stringify(card)}></canvas>)}
+    </a>
   </div>
 </section>
+<script>
+  import '@/scripts/gift-banner';
+</script>
