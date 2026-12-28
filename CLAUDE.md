@@ -10,7 +10,6 @@
 - `docs/index.html` : maquette statique validée (design, sections, contenus, prix, traductions ES/EN). Point de départ visuel du vrai site.
 - `docs/prototype.md` : brief de la maquette (direction artistique).
 - `docs/demo/` : capture du chat WhatsApp et vidéo de démo (`video/scenes.html` + `video/record.js`, rendu avec Playwright + ffmpeg).
-- `contrato/` : contrat (pas lié au dev).
 
 ## Direction artistique
 - Sobre et stylish, nature et photos, mobile d'abord. Clin d'œil à l'identité du site legacy.
