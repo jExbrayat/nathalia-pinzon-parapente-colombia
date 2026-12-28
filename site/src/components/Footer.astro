@@ -39,8 +39,8 @@ const explore = ['tandem', 'school', 'sites', 'workshop', 'about', 'contact'] as
         <ul class="links">
           <li><IconLink icon="phone" href={`tel:${site.phone}`} label={site.phoneLabel} /></li>
           <li><IconLink icon="email" href={`mailto:${site.email}`} label={site.email} /></li>
-          <li>{site.address.street}, {site.address.city}, {site.address.region}</li>
           <li><IconLink icon="maps" href={site.mapsUrl} label={ui.actions.maps} /></li>
+          <li>{site.address.street}, {site.address.city}, {site.address.region}</li>
         </ul>
       </div>
       <div>
