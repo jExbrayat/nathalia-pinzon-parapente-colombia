@@ -1,4 +1,5 @@
 /** Contrats entre le site et le futur backend. Le site n'envoie jamais de prix : le serveur le relit en base. */
+import type { GiftDesignId } from '@/data/gift-cards';
 import type { Locale } from '@/i18n/locales';
 import type { RouteId } from '@/i18n/routes';
 
@@ -54,7 +55,9 @@ export interface CreateBookingResponse {
 
 export interface CreateGiftCardRequest {
   offer: RouteId;
+  /** Nombre de vols, pour une seule personne. */
   seats: number;
+  design: GiftDesignId;
   recipientName: string;
   message?: string;
   buyer: Customer;

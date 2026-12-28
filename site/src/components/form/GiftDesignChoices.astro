@@ -1,0 +1,41 @@
+---
+/** Choix du modèle. Les vignettes sont dessinées par src/scripts/gift-card-preview.ts. */
+import { getImage } from 'astro:assets';
+import { giftDesigns } from '@/data/gift-cards';
+import { photos } from '@/data/photos';
+import { getUi } from '@/i18n';
+import type { Locale } from '@/i18n/locales';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const { gift } = getUi(locale);
+const designs = await Promise.all(
+  giftDesigns.map(async (design) => ({
+    ...design,
+    src: (await getImage({ src: photos[design.photo].src, width: 960, quality: 60 })).src,
+  })),
+);
+---
+<fieldset class="step">
+  <legend>{gift.design}</legend>
+  <div class="designs" data-designs>
+    {designs.map(({ id, name, title, message, src }, index) => (
+      <label class="design">
+        <canvas width="432" height="540" aria-hidden="true"></canvas>
+        <input
+          type="radio"
+          name="design"
+          value={id}
+          checked={index === 0}
+          data-label={name[locale]}
+          data-title={title[locale]}
+          data-message={message[locale]}
+          data-photo={src}
+        />
+        <span>{name[locale]}</span>
+      </label>
+    ))}
+  </div>
+</fieldset>

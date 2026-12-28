@@ -4,15 +4,17 @@ import type { Locale } from '@/i18n/locales';
 
 interface Props {
   locale: Locale;
+  /** Par défaut, on compte des personnes. */
+  texts?: Record<'seats' | 'seatsLess' | 'seatsMore' | 'seatsHelp', string>;
 }
-const { form } = getUi(Astro.props.locale);
+const { locale, texts = getUi(locale).form } = Astro.props;
 ---
 <div class="step">
-  <p class="step__title" id="seats-label">{form.seats}</p>
+  <p class="step__title" id="seats-label">{texts.seats}</p>
   <div class="quantity" role="group" aria-labelledby="seats-label">
-    <button type="button" data-seats="-1" aria-label={form.seatsLess}>−</button>
+    <button type="button" data-seats="-1" aria-label={texts.seatsLess}>−</button>
     <output data-seats-value>1</output>
-    <button type="button" data-seats="1" aria-label={form.seatsMore}>+</button>
+    <button type="button" data-seats="1" aria-label={texts.seatsMore}>+</button>
   </div>
-  <p class="field__hint">{form.seatsHelp}</p>
+  <p class="field__hint">{texts.seatsHelp}</p>
 </div>

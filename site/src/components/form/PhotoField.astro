@@ -1,0 +1,21 @@
+---
+import { getUi } from '@/i18n';
+import type { Locale } from '@/i18n/locales';
+
+interface Props {
+  locale: Locale;
+}
+const { gift } = getUi(Astro.props.locale);
+---
+<div class="field">
+  <p class="field__label">{gift.photo}</p>
+  <div class="photo-field">
+    <label class="photo-field__button">
+      <input class="photo-field__input" type="file" name="photo" accept="image/*" aria-describedby="photo-hint photo-error" />
+      <span data-photo-label data-add={gift.photoAdd} data-change={gift.photoChange}>{gift.photoAdd}</span>
+    </label>
+    <button class="photo-field__remove" type="button" data-photo-remove hidden>{gift.photoRemove}</button>
+  </div>
+  <p class="field__hint" id="photo-hint">{gift.photoHint}</p>
+  <p class="field__error" id="photo-error" data-error-for="photo" hidden></p>
+</div>

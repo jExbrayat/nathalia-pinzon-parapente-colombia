@@ -11,8 +11,9 @@ interface Props {
   notice: string;
   submitLabel: string;
   withDate?: boolean;
+  seatsLabel?: string;
 }
-const { locale, title, notice, submitLabel, withDate = false } = Astro.props;
+const { locale, title, notice, submitLabel, withDate = false, seatsLabel } = Astro.props;
 const ui = getUi(locale);
 const live = API_MODE !== 'off';
 ---
@@ -21,7 +22,7 @@ const live = API_MODE !== 'off';
   <dl class="summary__lines">
     <div><dt>{ui.form.offer}</dt><dd data-summary="offer">–</dd></div>
     {withDate && <div><dt>{ui.form.date}</dt><dd data-summary="date">–</dd></div>}
-    <div><dt>{ui.form.seats}</dt><dd data-summary="seats">1</dd></div>
+    <div><dt>{seatsLabel ?? ui.form.seats}</dt><dd data-summary="seats">1</dd></div>
   </dl>
   <p class="summary__total"><span>{ui.form.total}</span><span class="price" data-summary="total">–</span></p>
   <div class="message message--error" role="alert" data-alert hidden>

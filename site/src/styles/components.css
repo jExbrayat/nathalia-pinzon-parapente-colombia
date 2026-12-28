@@ -1744,6 +1744,129 @@ select.input {
   }
 }
 
+/* Card designs: real miniatures, drawn by the page script. */
+.designs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.design {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-3) var(--space-2);
+  align-content: start;
+  padding: var(--space-2) var(--space-2) var(--space-3);
+  font-size: var(--text-sm);
+  font-weight: 650;
+  line-height: 1.3;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.design canvas {
+  grid-column: 1 / -1;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  background: var(--sky);
+}
+
+.design input {
+  width: 1.125rem;
+  height: 1.125rem;
+  accent-color: var(--blue-deep);
+}
+
+.design:has(:checked) {
+  background: var(--sky);
+  border-color: var(--blue-deep);
+  box-shadow: inset 0 0 0 1px var(--blue-deep);
+}
+
+.design:has(:focus-visible),
+.photo-field__button:has(:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.design input:focus-visible {
+  outline: none;
+}
+
+@media (min-width: 48rem) {
+  .designs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.photo-field {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  align-items: center;
+}
+
+.photo-field__button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 3.125rem;
+  padding-inline: var(--space-5);
+  border: 1.5px dashed var(--line-strong);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.photo-field__button:hover {
+  border-color: var(--ink);
+}
+
+/* The whole label is the control; the native button stays focusable. */
+.photo-field__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.photo-field__remove {
+  min-height: var(--tap);
+  color: var(--link);
+  text-decoration: underline;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.gift-preview {
+  max-width: 34rem;
+}
+
+.gift-preview__move {
+  display: grid;
+  gap: var(--space-1);
+  margin-bottom: var(--space-5);
+  font-weight: 650;
+}
+
+.gift-preview__move input {
+  width: 100%;
+  min-height: var(--tap);
+  accent-color: var(--blue-deep);
+}
+
+.gift-preview__card {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: var(--space-5);
+  background: var(--sky);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-float);
+}
+
 /* ==== FAQ ==== */
 
 .faq {
