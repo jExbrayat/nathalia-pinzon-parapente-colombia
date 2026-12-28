@@ -1,4 +1,5 @@
 ---
+import AgencyAccounts from '@/components/AgencyAccounts.astro';
 import IconLink from '@/components/IconLink.astro';
 import InfoList from '@/components/InfoList.astro';
 import JsonLd from '@/components/JsonLd.astro';
@@ -37,7 +38,7 @@ const directions = [
     <div class="container stack">
       <h2>{ui.contact.social}</h2>
       <div class="actions">
-        {site.social.map(({ icon, label, url }) => <IconLink icon={icon} href={url} label={label} />)}
+        <AgencyAccounts icons={['instagram', 'facebook', 'youtube']} />
         <IconLink icon="instagram" href={site.founder.instagram.url} label={site.founder.instagram.label} />
       </div>
     </div>
