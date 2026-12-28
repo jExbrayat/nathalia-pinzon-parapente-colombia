@@ -166,7 +166,6 @@
   border-radius: inherit;
 }
 
-/* Agency networks: icons, then the account name. */
 /* Phones only: strip of networks above the header. It scrolls away, the header stays. */
 .top-bar {
   font-size: var(--text-sm);
