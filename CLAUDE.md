@@ -12,6 +12,7 @@
 - `docs/demo/` : capture du chat WhatsApp et vidéo de démo (`video/scenes.html` + `video/record.js`, rendu avec Playwright + ffmpeg).
 
 ## Direction artistique
+- **Charte graphique : `design/README.md`** (couleurs, typographie, composants, exemples). À lire avant toute création ou modification visuelle.
 - Sobre et stylish, nature et photos, mobile d'abord. Clin d'œil à l'identité du site legacy.
 - **Pas de look « IA / tech bro »** : pas de dégradés néon, pas de look SaaS, pas d'emojis partout.
 
