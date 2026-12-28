@@ -7,6 +7,7 @@ import schoolCity from '@/assets/images/escuela-inflado-sobre-bucaramanga.jpg';
 import schoolValley from '@/assets/images/escuela-inflado-valle.jpg';
 import schoolWideSky from '@/assets/images/escuela-practica-cielo-amplio.jpg';
 import heartTandem from '@/assets/images/hero-biplaza-corazon-ruitoque.jpg';
+import tricolorWing from '@/assets/images/hero-vela-tricolor-santander.jpg';
 import shop from '@/assets/images/local-vitrina-y-bandera.jpg';
 import paramotor from '@/assets/images/paramotor-sobre-bucaramanga.jpg';
 import infoTent from '@/assets/images/punto-de-informacion-carpa.jpg';
@@ -40,6 +41,14 @@ export const photos = {
     alt: {
       es: 'Piloto sonriente y pasajera que hace un corazón con las manos en un vuelo biplaza',
       en: 'Smiling pilot and passenger making a heart with their hands on a tandem flight',
+    },
+  },
+  tricolorWing: {
+    src: tricolorWing,
+    focus: '50% 50%',
+    alt: {
+      es: 'Parapente biplaza con vela amarilla, azul y roja sobre las montañas de Santander',
+      en: 'Tandem paraglider with a yellow, blue and red wing over the mountains of Santander',
     },
   },
   flightSmile: {

@@ -231,6 +231,11 @@ a:hover {
   }
 }
 
+/* Landscape photo: keeps the scenery visible and small files sharp. */
+.split__media--wide img {
+  aspect-ratio: 3 / 2;
+}
+
 @media (min-width: 56rem) {
   .split {
     grid-template-columns: 5fr 6fr;
