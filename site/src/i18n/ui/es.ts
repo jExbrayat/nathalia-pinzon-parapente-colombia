@@ -82,7 +82,7 @@ export const es = {
       'Todos incluyen piloto certificado, equipo profesional biplaza y seguro de vuelo. Tú eliges la intensidad: un vuelo tranquilo o con maniobras.',
     schoolTitle: 'Aprende a volar solo',
     schoolText:
-      'En Ruitoque hay vientos constantes, un despegue amplio y vuelo casi todo el año. Te acompañamos desde el primer inflado hasta la licencia de piloto avanzado. Clases también en inglés.',
+      'En Ruitoque hay vientos constantes, un despegue amplio y vuelo casi todo el año. Te acompañamos desde el primer inflado hasta la licencia de piloto avanzado. Instrucción en español o en inglés.',
     whyTitle: 'Tu seguridad es nuestro oficio',
     why: [
       {
@@ -140,8 +140,9 @@ export const es = {
       'Escuela de formación deportiva especializada en parapente. Aprende en Ruitoque, con instructores que compiten y vuelan todo el año.',
     pathTitle: 'Tu camino como piloto',
     pathText: 'Prueba un día, saca tu licencia y sigue progresando a tu ritmo.',
-    englishTitle: 'Clases en inglés',
-    englishText: '¿Vienes de otro país? También damos las clases en inglés. Escríbenos con tus fechas y tu nivel.',
+    /** Section réservée à la version anglaise : vide, elle ne s'affiche pas. */
+    englishTitle: '',
+    englishText: '',
   },
   about: {
     title: 'Amantes del vuelo libre',

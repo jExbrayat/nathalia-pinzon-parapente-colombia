@@ -23,6 +23,7 @@ Principe : demander **par étape**, seulement ce qui sert maintenant. **Jamais d
 - [ ] Logo (fichier original si possible).
 - [ ] Photos et vidéos de bonne qualité (vols, équipe, paysage) : lien Drive / WhatsApp en qualité originale.
 - [ ] Courte présentation de l'agence et de l'équipe (années d'expérience, certifications).
+- [ ] **Cours de parapente en anglais** : les donne-t-elle toujours, pour quels cours et avec quel instructeur ? Le site l'annonce, mais la seule source est la mention « English lessons » de l'ancien site (avril 2024). Si non, retirer la section « Learn to fly in English » et les mentions dans les fiches des cours.
 - [ ] **Membres de l'équipe** : qui sont-ils (nom, rôle, une phrase de présentation) ? Demander une photo de chacun, avec son accord pour la publier → les ajouter dans la section « El equipo » de la page « Quiénes somos » (il manque déjà la photo de César Toro).
 - [ ] Liens Instagram / Facebook / TikTok.
 - [ ] Ce qu'elle aime / n'aime pas dans la maquette.

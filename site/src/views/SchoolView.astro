@@ -22,14 +22,16 @@ const ui = getUi(locale);
       <OfferRates offers={offersOfKind('course')} locale={locale} />
     </div>
   </section>
-  <section class="section on-sky">
-    <div class="container split">
-      <figure class="split__media"><Photo id="schoolCity" locale={locale} sizes="(min-width: 56rem) 40vw, 100vw" /></figure>
-      <div class="stack">
-        <h2>{ui.school.englishTitle}</h2>
-        <p class="lead">{ui.school.englishText}</p>
-        <WhatsAppLink locale={locale} message={`${ui.whatsapp.offer} ${ui.school.title}`} />
+  {ui.school.englishTitle && (
+    <section class="section on-sky">
+      <div class="container split">
+        <figure class="split__media"><Photo id="schoolCity" locale={locale} sizes="(min-width: 56rem) 40vw, 100vw" /></figure>
+        <div class="stack">
+          <h2>{ui.school.englishTitle}</h2>
+          <p class="lead">{ui.school.englishText}</p>
+          <WhatsAppLink locale={locale} message={`${ui.whatsapp.offer} ${ui.school.title}`} />
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+  )}
 </BaseLayout>

@@ -45,7 +45,7 @@ export const seo: Record<RouteId, Localized<SeoEntry>> = {
     en: { title: 'Paramotor flights in Bucaramanga, Santander', description: 'Paramotor flights over the Ruitoque valley and El Santísimo on weekends and holidays. Photos included.' },
   },
   school: {
-    es: { title: 'Escuela y cursos de parapente en Bucaramanga', description: 'Aprende a volar en parapente en Ruitoque: un día como piloto, licencia de piloto novato y cursos avanzados. Clases también en inglés.' },
+    es: { title: 'Escuela y cursos de parapente en Bucaramanga', description: 'Aprende a volar en parapente en Ruitoque: un día como piloto, licencia de piloto novato y cursos avanzados. Instrucción en español o en inglés.' },
     en: { title: 'Paragliding school in Bucaramanga, Colombia', description: 'Learn to paraglide in Ruitoque: pilot for a day, novice license and advanced courses. Lessons also in English.' },
   },
   'course-day': {

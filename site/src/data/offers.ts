@@ -267,11 +267,11 @@ export const offers: readonly Offer[] = [
     description: {
       es: [
         'Doce días de formación, con descanso los domingos. Empiezas en tierra y con el simulador, y sigues con vuelos pedagógicos acompañado por dos instructores.',
-        'Te prestamos equipo nuevo durante todo el curso. Las clases también se dan en inglés.',
+        'Te prestamos equipo nuevo durante todo el curso. Puedes hacer el curso en español o en inglés.',
       ],
       en: [
         'Twelve days of training, with Sundays off. You start on the ground and in the simulator, then move on to training flights with two instructors.',
-        'We lend you new gear for the whole course. Lessons are also available in English.',
+        'We lend you new gear for the whole course. You can take the course in Spanish or English.',
       ],
     },
     duration: { es: '12 días', en: '12 days' },
@@ -313,8 +313,8 @@ export const offers: readonly Offer[] = [
     duration: { es: 'De 2 a 4 días por curso', en: '2 to 4 days per course' },
     place: { es: 'Según el curso', en: 'Depends on the course' },
     includes: {
-      es: ['Instructores certificados', 'Clases también en inglés'],
-      en: ['Certified instructors', 'Lessons also in English'],
+      es: ['Instructores certificados', 'Instrucción en español o en inglés'],
+      en: ['Certified instructors', 'Taught in Spanish or English'],
     },
     price: { cents: 150_000_000, from: true },
     priceList: [

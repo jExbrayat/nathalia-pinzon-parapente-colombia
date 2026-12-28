@@ -141,8 +141,8 @@ export const en: UiDictionary = {
       'A sports school specialized in paragliding. Learn in Ruitoque with instructors who compete and fly all year round.',
     pathTitle: 'Your path as a pilot',
     pathText: 'Try it for a day, earn your license and keep progressing at your own pace.',
-    englishTitle: 'Lessons in English',
-    englishText: 'Coming from abroad? We also teach in English. Message us with your dates and level.',
+    englishTitle: 'Learn to fly in English',
+    englishText: 'Coming from abroad? Our paragliding courses are also taught in English. Message us with your dates and level.',
   },
   about: {
     title: 'In love with free flight',
