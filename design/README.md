@@ -29,7 +29,7 @@ La palette s'inspire de [BGD](https://www.flybgd.com/), la marque des voiles de 
 | `--pink-deep` | `#b80064` | Survol du rose |
 | `--yellow` | `#ffd400` | Action principale (réserver), bandeau cadeau |
 | `--yellow-strong` | `#ffb800` | Survol du jaune, trame de points |
-| `--cyan` | `#2cc9f0` | Bandes fines et vives, comme celle des réseaux |
+| `--cyan` | `#2cc9f0` | Bandes fines et vives, comme celle des réseaux sur téléphone |
 | `--sky` | `#cdf1fc` | Fond des sections claires, éléments sélectionnés |
 | `--sky-strong` | `#8fdff7` | Survol sur fond clair |
 | `--sky-line` | `#7ccbe4` | Filets sur fond ciel |
@@ -83,7 +83,7 @@ Minimum 4,5:1 pour le texte. Combinaisons vérifiées :
 - **Bouton à contour** (`.btn--line`) : alternative discrète à côté d'un bouton plein.
 - **Bouton vert** (`.btn--whatsapp`) : WhatsApp uniquement.
 - **Fiche d'équipe** : photo en portrait à gauche ; à droite, nom, une phrase, réseaux.
-- **Réseaux** : logo en couleur suivi du compte court (`@parapente_colombia`). Dans le bandeau du haut : les trois logos seuls, répartis sur toute la largeur.
+- **Réseaux** : logo en couleur suivi du compte court (`@parapente_colombia`). En haut du site, les trois logos seuls : à droite du logo de l'agence sur ordinateur, dans un bandeau cyan sur téléphone.
 
 ## Cartes cadeaux
 
