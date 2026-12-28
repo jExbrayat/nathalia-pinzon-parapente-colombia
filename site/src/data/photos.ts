@@ -2,7 +2,6 @@
 import type { ImageMetadata } from 'astro';
 import type { Localized } from '@/i18n/locales';
 import sunset from '@/assets/images/atardecer-silueta.jpg';
-import skyOfWings from '@/assets/images/cielo-lleno-de-velas.jpg';
 import schoolBlueWing from '@/assets/images/escuela-control-vela-azul.jpg';
 import schoolCity from '@/assets/images/escuela-inflado-sobre-bucaramanga.jpg';
 import schoolValley from '@/assets/images/escuela-inflado-valle.jpg';
@@ -12,6 +11,7 @@ import shop from '@/assets/images/local-vitrina-y-bandera.jpg';
 import paramotor from '@/assets/images/paramotor-sobre-bucaramanga.jpg';
 import infoTent from '@/assets/images/punto-de-informacion-carpa.jpg';
 import chicamocha from '@/assets/images/sitio-chicamocha-tandem.jpg';
+import flightSelfie from '@/assets/images/vuelo-selfi-atardecer-ruitoque.jpg';
 import workshopSeam from '@/assets/images/taller-revision-costura.jpg';
 import workshopWing from '@/assets/images/taller-vela-extendida.jpg';
 import flightForest from '@/assets/images/vuelo-ruitoque-bosque-cenital.jpg';
@@ -73,9 +73,9 @@ export const photos = {
     src: flightForest,
     alt: { es: 'Vuelo biplaza visto desde arriba, sobre el bosque', en: 'Tandem flight seen from above, over the forest' },
   },
-  skyOfWings: {
-    src: skyOfWings,
-    alt: { es: 'Decenas de parapentes entre las nubes', en: 'Dozens of paragliders among the clouds' },
+  flightSelfie: {
+    src: flightSelfie,
+    alt: { es: 'Selfi en pleno vuelo sobre Ruitoque al atardecer', en: 'Mid-flight selfie over Ruitoque at sunset' },
   },
   schoolCity: {
     src: schoolCity,
