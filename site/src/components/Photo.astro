@@ -15,12 +15,15 @@ interface Props {
 }
 const { id, locale, sizes, priority = false, decorative = false } = Astro.props;
 const { src, alt }: PhotoData = photos[id];
-const widths = [320, 480, 720, 960, 1440, 1920].filter((width) => width <= src.width);
+// Tailles proposées au navigateur, jusqu'à la résolution d'origine (1920 px max).
+const maxWidth = Math.min(src.width, 1920);
+const widths = [...[320, 480, 640, 800, 960, 1200, 1440].filter((width) => width < maxWidth * 0.95), maxWidth];
 ---
 <Image
   src={src}
   alt={decorative ? '' : alt[locale]}
   widths={widths}
+  quality={60}
   sizes={sizes}
   loading={priority ? 'eager' : 'lazy'}
   fetchpriority={priority ? 'high' : undefined}

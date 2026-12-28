@@ -21,6 +21,8 @@ interface Props {
 const { locale, routeId, title, intro, photo, parent, crumb = title } = Astro.props;
 const ui = getUi(locale);
 const { focus = '50% 50%' }: PhotoData = photos[photo];
+// Sur téléphone, le cadre est presque carré : une photo horizontale est agrandie pour le remplir.
+const mobileSize = photos[photo].src.width > photos[photo].src.height ? '130vw' : '100vw';
 const crumbs = [
   { name: ui.nav.home, path: localizedPath('home', locale) },
   ...(parent ? [{ name: parent.label, path: localizedPath(parent.routeId, locale) }] : []),
@@ -39,7 +41,7 @@ const crumbs = [
     <slot />
   </div>
   <div class="hero__media" style={`--focus-point:${focus}`}>
-    <Photo id={photo} locale={locale} sizes="(min-width: 56rem) 55vw, 100vw" priority />
+    <Photo id={photo} locale={locale} sizes={`(min-width: 56rem) 55vw, ${mobileSize}`} priority />
   </div>
 </section>
 <JsonLd data={breadcrumbSchema(crumbs.map(({ name, path }) => ({ name, url: new URL(path, Astro.site) })))} />
