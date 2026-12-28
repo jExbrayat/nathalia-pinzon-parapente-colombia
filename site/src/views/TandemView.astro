@@ -5,7 +5,7 @@ import InfoList from '@/components/InfoList.astro';
 import PageHero from '@/components/PageHero.astro';
 import Requirements from '@/components/Requirements.astro';
 import { getUi } from '@/i18n';
-import { bookingPath } from '@/i18n/routes';
+import { bookingPath, isVisible } from '@/i18n/routes';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import type { ViewProps as Props } from './types';
 
@@ -34,5 +34,5 @@ const ui = getUi(locale);
   <section class="section">
     <div class="container"><div class="offer__main"><Requirements locale={locale} /></div></div>
   </section>
-  <GiftBanner locale={locale} />
+  {isVisible('gift') && <GiftBanner locale={locale} />}
 </BaseLayout>

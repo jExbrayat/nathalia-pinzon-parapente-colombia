@@ -1,6 +1,6 @@
 /** Título y descripción de cada página. Sin precios: viven en offers.ts. */
 import type { Localized } from '@/i18n/locales';
-import type { RouteId } from '@/i18n/routes';
+import { isVisible, type RouteId } from '@/i18n/routes';
 
 interface SeoEntry {
   title: string;
@@ -9,8 +9,8 @@ interface SeoEntry {
 
 export const seo: Record<RouteId, Localized<SeoEntry>> = {
   home: {
-    es: { title: 'Parapente Colombia · Vuelos en Ruitoque, Bucaramanga', description: 'Vuelos en parapente biplaza, escuela y tarjetas de regalo en Ruitoque, a 10 minutos de Bucaramanga. Pilotos certificados y seguro de vuelo incluido.' },
-    en: { title: 'Parapente Colombia · Paragliding in Ruitoque, Bucaramanga', description: 'Tandem paragliding flights, flying school and gift cards in Ruitoque, 10 minutes from Bucaramanga. Certified pilots and flight insurance included.' },
+    es: { title: 'Parapente Colombia · Vuelos en Ruitoque, Bucaramanga', description: `${isVisible('gift') ? 'Vuelos en parapente biplaza, escuela y tarjetas de regalo' : 'Vuelos en parapente biplaza y escuela'} en Ruitoque, a 10 minutos de Bucaramanga. Pilotos certificados y seguro de vuelo incluido.` },
+    en: { title: 'Parapente Colombia · Paragliding in Ruitoque, Bucaramanga', description: `${isVisible('gift') ? 'Tandem paragliding flights, flying school and gift cards' : 'Tandem paragliding flights and flying school'} in Ruitoque, 10 minutes from Bucaramanga. Certified pilots and flight insurance included.` },
   },
   tandem: {
     es: { title: 'Parapente en Bucaramanga: vuelos en tándem en Ruitoque', description: 'Vuela en parapente biplaza sobre la Mesa de Ruitoque, en Floridablanca. Vuelos, precios, duración y condiciones. Sin experiencia previa.' },

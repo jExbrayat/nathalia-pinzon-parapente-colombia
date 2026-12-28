@@ -4,7 +4,7 @@ import logo from '@/assets/images/logo-parapente-colombia-original.jpg';
 import { site } from '@/config/site';
 import { getUi } from '@/i18n';
 import type { Locale } from '@/i18n/locales';
-import { bookingPath, localizedPath } from '@/i18n/routes';
+import { bookingPath, isVisible, localizedPath } from '@/i18n/routes';
 import IconLink from './IconLink.astro';
 import WhatsAppLink from './WhatsAppLink.astro';
 
@@ -13,7 +13,7 @@ interface Props {
 }
 const { locale } = Astro.props;
 const ui = getUi(locale);
-const explore = ['tandem', 'school', 'sites', 'workshop', 'about', 'contact'] as const;
+const explore = (['tandem', 'school', 'sites', 'workshop', 'about', 'contact'] as const).filter(isVisible);
 ---
 <footer class="site-footer on-dark">
   <div class="container">

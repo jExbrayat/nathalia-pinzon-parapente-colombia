@@ -4,7 +4,7 @@ import logo from '@/assets/images/logo-parapente-colombia-letras.png';
 import { site } from '@/config/site';
 import { getUi } from '@/i18n';
 import { LOCALES, localeMeta, type Locale } from '@/i18n/locales';
-import { bookingPath, localizedPath, type RouteId } from '@/i18n/routes';
+import { bookingPath, isVisible, localizedPath, type RouteId } from '@/i18n/routes';
 import { buildWhatsAppUrl } from '@/lib/whatsapp';
 import IconLink from './IconLink.astro';
 import WhatsAppIcon from './WhatsAppIcon.astro';
@@ -19,7 +19,7 @@ const current = localizedPath(routeId, locale);
 // YouTube, Facebook, Instagram.
 const networks = site.social.toReversed();
 const networkNames = { instagram: 'Instagram', facebook: 'Facebook', youtube: 'YouTube' };
-const items = (['tandem', 'school', 'sites', 'gift', 'faq', 'contact'] as const).map((id) => {
+const items = (['tandem', 'school', 'sites', 'gift', 'faq', 'contact'] as const).filter(isVisible).map((id) => {
   const href = localizedPath(id, locale);
   const state = href === current ? 'page' : current.startsWith(href) ? 'true' : undefined;
   return { href, label: ui.nav[id], state } as const;

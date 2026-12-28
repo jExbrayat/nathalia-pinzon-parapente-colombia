@@ -24,7 +24,11 @@ export const routes = {
 } as const satisfies Record<string, Localized<string>>;
 
 export type RouteId = keyof typeof routes;
-export const routeIds = Object.keys(routes) as RouteId[];
+
+/** Pages masquées (démo) : ni générées, ni liées. Retirer une clé pour réafficher la page et ses liens. */
+const hiddenRoutes: readonly RouteId[] = ['gift', 'workshop'];
+export const isVisible = (id: RouteId) => !hiddenRoutes.includes(id);
+export const routeIds = (Object.keys(routes) as RouteId[]).filter(isVisible);
 
 /** `/preguntas-frecuentes/`, `/en/faq/` : toujours avec un slash final. */
 export function localizedPath(id: RouteId, locale: Locale): string {

@@ -10,7 +10,7 @@ import { site } from '@/config/site';
 import { getOffer, offersOfKind, type OfferKind } from '@/data/offers';
 import { photos } from '@/data/photos';
 import { getUi } from '@/i18n';
-import { bookingPath, localizedPath, type RouteId } from '@/i18n/routes';
+import { bookingPath, isVisible, localizedPath, type RouteId } from '@/i18n/routes';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { formatAmount } from '@/lib/format';
 import { offerSchema } from '@/lib/structured-data';
@@ -71,7 +71,7 @@ const image = new URL(photos[offer.photo].src.src, Astro.site).href;
         {offer.booking === 'online' ? (
           <>
             <a class="btn btn--block" href={bookingPath(locale, routeId)}>{ui.actions.book}</a>
-            <a class="link" href={`${localizedPath('gift', locale)}?offer=${routeId}`}>{ui.actions.giftFlight}</a>
+            {isVisible('gift') && <a class="link" href={`${localizedPath('gift', locale)}?offer=${routeId}`}>{ui.actions.giftFlight}</a>}
           </>
         ) : (
           <WhatsAppLink
