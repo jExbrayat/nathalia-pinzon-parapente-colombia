@@ -160,7 +160,6 @@ export const en: UiDictionary = {
     phone: 'Phone and WhatsApp',
     email: 'Email',
     address: 'Address',
-    social: 'Social media',
     directionsTitle: 'Getting here',
     directionsIntro:
       'We are at the second paragliding site on the way up, the highest one. The entrance is on the right, with the sign “PARAPENTE Y CABLE VUELO”. Look for the tricolor uniforms.',

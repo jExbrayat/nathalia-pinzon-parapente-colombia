@@ -160,7 +160,6 @@ export const es = {
     phone: 'Teléfono y WhatsApp',
     email: 'Correo',
     address: 'Dirección',
-    social: 'Redes',
     directionsTitle: 'Cómo llegar',
     directionsIntro:
       'Estamos en el segundo sitio de parapente subiendo, el más alto. La entrada queda a la derecha, con el aviso «PARAPENTE Y CABLE VUELO». Busca los uniformes tricolor.',
