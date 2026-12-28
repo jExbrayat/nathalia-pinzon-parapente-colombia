@@ -8,6 +8,7 @@ import GiftDesignChoices from './GiftDesignChoices.astro';
 import LiveContactFields from './LiveContactFields.astro';
 import OfferChoices from './OfferChoices.astro';
 import OrderSummary from './OrderSummary.astro';
+import PhotoEditor from './PhotoEditor.astro';
 import PhotoField from './PhotoField.astro';
 import SeatsField from './SeatsField.astro';
 import TextField from './TextField.astro';
@@ -47,6 +48,7 @@ const { form, gift } = getUi(locale);
     submitLabel={form.submitGiftLive}
   />
   <GiftCardPreview locale={locale} />
+  <PhotoEditor locale={locale} />
 </FormShell>
 <script>
   import '@/scripts/gift-card-form';

@@ -1,0 +1,22 @@
+---
+/** Mode « ajuster la photo ». Le canvas ne montre que le côté image de la carte, en grand. */
+import { getUi } from '@/i18n';
+import type { Locale } from '@/i18n/locales';
+
+interface Props {
+  locale: Locale;
+}
+const { gift } = getUi(Astro.props.locale);
+---
+<dialog class="photo-editor" aria-labelledby="photo-editor-title" aria-describedby="photo-editor-hint" data-photo-editor>
+  <h2 id="photo-editor-title">{gift.photoAdjustTitle}</h2>
+  <p class="field__hint" id="photo-editor-hint">{gift.photoAdjustHint}</p>
+  <canvas width="640" height="1050" tabindex="0" role="img" aria-label={gift.photoAdjustTitle}></canvas>
+  <div class="photo-editor__bar">
+    <div class="photo-editor__zoom">
+      <button type="button" data-zoom-out aria-label={gift.zoomOut}>−</button>
+      <button type="button" data-zoom-in aria-label={gift.zoomIn}>+</button>
+    </div>
+    <button class="btn btn--dark" type="button" data-photo-done autofocus>{gift.photoDone}</button>
+  </div>
+</dialog>

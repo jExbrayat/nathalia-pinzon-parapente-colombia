@@ -1831,7 +1831,7 @@ select.input {
   cursor: pointer;
 }
 
-.photo-field__remove {
+.photo-field__action {
   min-height: var(--tap);
   color: var(--link);
   text-decoration: underline;
@@ -1840,14 +1840,65 @@ select.input {
   cursor: pointer;
 }
 
-.photo-field__move {
-  display: grid;
+/* Photo framing: the picture side of the card, handled directly. */
+.photo-editor {
+  width: min(26rem, 100% - 1.5rem);
+  max-height: calc(100% - 1rem);
+  margin: auto;
+  padding: var(--space-4);
+  background: var(--white);
+  border: 0;
+  border-radius: var(--radius);
 }
 
-.photo-field__move input {
-  width: 100%;
-  min-height: var(--tap);
-  accent-color: var(--blue-deep);
+.photo-editor::backdrop {
+  background: rgb(10 39 57 / 0.7);
+}
+
+.photo-editor h2 {
+  margin-bottom: var(--space-1);
+  font-size: var(--title-sm);
+}
+
+.photo-editor canvas {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: clamp(7rem, 100vh - 14rem, 34rem);
+  aspect-ratio: 640 / 1050;
+  margin: var(--space-3) auto var(--space-4);
+  cursor: grab;
+  touch-action: none;
+}
+
+.photo-editor canvas:active {
+  cursor: grabbing;
+}
+
+.photo-editor__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.photo-editor__zoom {
+  display: flex;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius);
+}
+
+.photo-editor__zoom button {
+  width: 3rem;
+  height: var(--tap);
+  font-size: 1.375rem;
+  line-height: 1;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.photo-editor__zoom button + button {
+  border-left: 1.5px solid var(--line-strong);
 }
 
 /* The postcard stays in view at the bottom of the screen while the form is filled in. */

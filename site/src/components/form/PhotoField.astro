@@ -14,12 +14,9 @@ const { gift } = getUi(Astro.props.locale);
       <input class="photo-field__input" type="file" name="photo" accept="image/*" aria-describedby="photo-hint photo-error" />
       <span data-photo-label data-add={gift.photoAdd} data-change={gift.photoChange}>{gift.photoAdd}</span>
     </label>
-    <button class="photo-field__remove" type="button" data-photo-remove hidden>{gift.photoRemove}</button>
+    <button class="photo-field__action" type="button" data-photo-adjust hidden>{gift.photoAdjust}</button>
+    <button class="photo-field__action" type="button" data-photo-remove hidden>{gift.photoRemove}</button>
   </div>
-  <label class="photo-field__move" data-photo-move hidden>
-    <span>{gift.photoMove}</span>
-    <input type="range" min="0" max="100" value="50" data-photo-focus />
-  </label>
   <p class="field__hint" id="photo-hint">{gift.photoHint}</p>
   <p class="field__error" id="photo-error" data-error-for="photo" hidden></p>
 </div>

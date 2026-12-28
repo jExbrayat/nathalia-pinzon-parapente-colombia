@@ -3,12 +3,23 @@
  * passent par cette seule fonction : le client reçoit exactement ce qu'il voit.
  */
 import type { GiftDesignId } from '@/data/gift-cards';
+import type { Gesture } from './photo-editor';
 
 /** Carte postale A6 couchée (148 × 105 mm) : imprimable telle quelle. */
 export const CARD_WIDTH = 1480;
 export const CARD_HEIGHT = 1050;
 
 export type Picture = HTMLImageElement | ImageBitmap | HTMLCanvasElement;
+/** Cadrage : point de la photo placé au centre du cadre (de 0 à 1), et zoom à partir du plein cadre. */
+export interface PhotoCrop {
+  x: number;
+  y: number;
+  zoom: number;
+}
+/** Un peu au-dessus du milieu : c'est là que sont les visages. */
+export const DEFAULT_CROP: PhotoCrop = { x: 0.5, y: 0.42, zoom: 1 };
+const MAX_ZOOM = 5;
+
 export interface GiftCard {
   design: GiftDesignId;
   title: string;
@@ -21,8 +32,7 @@ export interface GiftCard {
   validity: string;
   /** Photo du client. Sans elle, la carte montre un dessin. */
   photo?: Picture;
-  /** Partie visible quand la photo déborde du cadre, de 0 (haut ou gauche) à 1. Réglable par le client. */
-  photoFocus?: number;
+  photoCrop?: PhotoCrop;
   logo?: Picture;
 }
 
@@ -62,11 +72,40 @@ interface TextStyle {
   leading: number;
 }
 
-/** Remplit la boîte sans déformer. La photo ne déborde que dans un sens : un seul réglage suffit. */
-function drawCover(ctx: Ctx, picture: Picture, { x, y, w, h }: Box, focus = 0.5): void {
-  const scale = Math.max(w / picture.width, h / picture.height);
-  const [sw, sh] = [w / scale, h / scale];
-  ctx.drawImage(picture, (picture.width - sw) * focus, (picture.height - sh) * focus, sw, sh, x, y, w, h);
+const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
+
+const coverScale = (picture: Picture, { w, h }: Box, zoom: number): number =>
+  Math.max(w / picture.width, h / picture.height) * zoom;
+
+/** Centre de la photo gardé assez loin des bords pour que le cadre reste toujours rempli. */
+function limitCrop(picture: Picture, box: Box, crop: PhotoCrop): PhotoCrop {
+  const zoom = clamp(crop.zoom, 1, MAX_ZOOM);
+  const scale = coverScale(picture, box, zoom);
+  const [halfX, halfY] = [box.w / scale / picture.width / 2, box.h / scale / picture.height / 2];
+  return { zoom, x: clamp(crop.x, halfX, 1 - halfX), y: clamp(crop.y, halfY, 1 - halfY) };
+}
+
+/** Remplit la boîte sans déformer. */
+function drawCover(ctx: Ctx, picture: Picture, box: Box, crop: PhotoCrop = DEFAULT_CROP): void {
+  const { x, y, zoom } = limitCrop(picture, box, crop);
+  const scale = coverScale(picture, box, zoom);
+  const [sw, sh] = [box.w / scale, box.h / scale];
+  ctx.drawImage(picture, x * picture.width - sw / 2, y * picture.height - sh / 2, sw, sh, box.x, box.y, box.w, box.h);
+}
+
+/** Applique un geste au cadrage : la photo suit le doigt, et le point visé ne bouge pas pendant le zoom. */
+export function moveCrop(design: GiftDesignId, picture: Picture, crop: PhotoCrop, gesture: Gesture): PhotoCrop {
+  const { frame } = designs[design];
+  const start = limitCrop(picture, frame, crop);
+  const zoom = clamp(start.zoom * (gesture.zoom ?? 1), 1, MAX_ZOOM);
+  const [before, after] = [coverScale(picture, frame, start.zoom), coverScale(picture, frame, zoom)];
+  const { dx = 0, dy = 0, x = frame.x + frame.w / 2, y = frame.y + frame.h / 2 } = gesture;
+  const [fromX, fromY] = [x - frame.x - frame.w / 2, y - frame.y - frame.h / 2];
+  return limitCrop(picture, frame, {
+    zoom,
+    x: start.x + ((fromX - dx) / before - fromX / after) / picture.width,
+    y: start.y + ((fromY - dy) / before - fromY / after) / picture.height,
+  });
 }
 
 function wrap(ctx: Ctx, text: string, width: number): string[] {
@@ -384,6 +423,8 @@ const TRICOLOR = [COLORS.yellow, COLORS.yellow, COLORS.yellow, COLORS.blue, COLO
 
 interface Design {
   palette: Palette;
+  /** Emplacement de la photo du client. */
+  frame: Box;
   /** Dessine le côté image, déjà détouré. */
   panel(ctx: Ctx, card: GiftCard): void;
   /** Motif derrière le texte. */
@@ -400,9 +441,10 @@ const { night, deep, blue, red, yellow, white, blush } = COLORS;
 const designs: Record<GiftDesignId, Design> = {
   classic: {
     palette: { title: night, text: night, rule: night, background: yellow },
+    frame: PANEL,
     pattern: drawRays,
     panel(ctx, card) {
-      if (card.photo) return drawCover(ctx, card.photo, PANEL, card.photoFocus);
+      if (card.photo) return drawCover(ctx, card.photo, this.frame, card.photoCrop);
       fillPanel(ctx, COLORS.sky);
       drawRidge(ctx, '#8fb6cc', PANEL.h, [760, 690, 730, 610, 680, 590, 670, 720]);
       drawRidge(ctx, blue, PANEL.h, [820, 870, 790, 850, 890, 800, 760, 830]);
@@ -413,11 +455,12 @@ const designs: Record<GiftDesignId, Design> = {
   },
   birthday: {
     palette: { title: yellow, text: white, rule: 'rgb(255 255 255 / 0.45)', background: deep },
+    // La guirlande pend surtout au-dessus de la photo, pour ne pas cacher un visage.
+    frame: { ...PANEL, y: 100, h: PANEL.h - 100 },
     panel(ctx, card) {
-      // La guirlande pend surtout au-dessus de la photo, pour ne pas cacher un visage.
       fillPanel(ctx, blue);
       if (card.photo) {
-        drawCover(ctx, card.photo, { ...PANEL, y: 100, h: PANEL.h - 100 }, card.photoFocus);
+        drawCover(ctx, card.photo, this.frame, card.photoCrop);
       } else {
         const knot = [330, 742] as const;
         drawBalloon(ctx, 110, 640, 60, red, knot);
@@ -430,9 +473,10 @@ const designs: Record<GiftDesignId, Design> = {
   },
   love: {
     palette: { title: red, text: night, rule: red, background: blush },
+    frame: { x: 44, y: 262, w: 552, h: 510 },
     panel(ctx, card) {
       fillPanel(ctx, red);
-      const heart = { x: 44, y: 262, w: 552, h: 510 };
+      const heart = this.frame;
       ctx.save();
       heartPath(ctx, heart);
       ctx.lineWidth = 24;
@@ -440,7 +484,7 @@ const designs: Record<GiftDesignId, Design> = {
       ctx.stroke();
       ctx.clip();
       if (card.photo) {
-        drawCover(ctx, card.photo, heart, card.photoFocus);
+        drawCover(ctx, card.photo, heart, card.photoCrop);
       } else {
         ctx.fillStyle = blush;
         ctx.fillRect(heart.x, heart.y, heart.w, heart.h);
@@ -451,23 +495,24 @@ const designs: Record<GiftDesignId, Design> = {
   },
   friend: {
     palette: { title: red, text: night, rule: night, background: COLORS.paper },
+    frame: { x: 79, y: 114, w: 482, h: 692 },
     panel(ctx, card) {
       const band = 930;
       fillPanel(ctx, blue);
       if (card.photo) {
         // Photo collée de travers, comme un tirage papier.
-        const print = { w: 530, h: 740 };
+        const { x, y, w, h } = this.frame;
+        const border = 24;
         ctx.save();
-        ctx.translate(PANEL.w / 2, 460);
+        ctx.translate(x + w / 2, y + h / 2);
         ctx.rotate(-0.045);
         ctx.shadowColor = 'rgb(10 39 57 / 0.35)';
         ctx.shadowBlur = 28;
         ctx.shadowOffsetY = 10;
         ctx.fillStyle = white;
-        ctx.fillRect(-print.w / 2, -print.h / 2, print.w, print.h);
+        ctx.fillRect(-w / 2 - border, -h / 2 - border, w + border * 2, h + border * 2);
         ctx.shadowColor = 'transparent';
-        const frame = { x: -print.w / 2 + 24, y: -print.h / 2 + 24, w: print.w - 48, h: print.h - 48 };
-        drawCover(ctx, card.photo, frame, card.photoFocus);
+        drawCover(ctx, card.photo, { x: -w / 2, y: -h / 2, w, h }, card.photoCrop);
         ctx.restore();
       } else {
         // Deux parceros, deux voiles.
@@ -486,20 +531,23 @@ const designs: Record<GiftDesignId, Design> = {
   },
 };
 
+/** Le canvas peut être moins large que la carte : on n'en voit alors que la gauche, le côté image. */
 export function drawGiftCard(canvas: HTMLCanvasElement, card: GiftCard): void {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
-  ctx.setTransform(canvas.width / CARD_WIDTH, 0, 0, canvas.height / CARD_HEIGHT, 0, 0);
+  const scale = canvas.height / CARD_HEIGHT;
+  ctx.setTransform(scale, 0, 0, scale, 0, 0);
   ctx.imageSmoothingQuality = 'high';
-  const { palette, panel, pattern } = designs[card.design];
+  const design = designs[card.design];
+  const { palette } = design;
   ctx.fillStyle = palette.background;
   ctx.fillRect(0, 0, CARD_WIDTH, CARD_HEIGHT);
-  pattern?.(ctx, { x: PANEL.w, y: 0, w: CARD_WIDTH - PANEL.w, h: CARD_HEIGHT });
+  design.pattern?.(ctx, { x: PANEL.w, y: 0, w: CARD_WIDTH - PANEL.w, h: CARD_HEIGHT });
   ctx.save();
   ctx.beginPath();
   ctx.rect(PANEL.x, PANEL.y, PANEL.w, PANEL.h);
   ctx.clip();
-  panel(ctx, card);
+  design.panel(ctx, card);
   ctx.restore();
   drawWriting(ctx, card, palette);
 }

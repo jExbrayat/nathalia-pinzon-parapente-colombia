@@ -1,8 +1,16 @@
 /** Choix du modèle, photo et aperçu en direct. Tout reste dans le navigateur : la photo n'est envoyée nulle part. */
 import type { GiftDesignId } from '@/data/gift-cards';
 import { requireElement, setFieldError } from './form-fields';
-import { drawGiftCard, loadCardFonts, type GiftCard, type Picture } from './gift-card-canvas';
+import {
+  DEFAULT_CROP,
+  drawGiftCard,
+  loadCardFonts,
+  moveCrop,
+  type GiftCard,
+  type Picture,
+} from './gift-card-canvas';
 import type { OrderForm } from './order-form';
+import { PhotoEditor } from './photo-editor';
 
 /** Une photo de téléphone est réduite à cette taille : bien assez pour la carte, et léger en mémoire. */
 const MAX_PHOTO_SIDE = 1600;
@@ -32,10 +40,11 @@ export class GiftCardPreview {
   private readonly dialog: HTMLDialogElement;
   private readonly largeCanvas: HTMLCanvasElement;
   private readonly photoInput: HTMLInputElement;
-  private readonly focusInput: HTMLInputElement;
+  private readonly editor: PhotoEditor;
   private readonly message: HTMLTextAreaElement;
   private suggestedMessage = '';
   private customPhoto?: Picture;
+  private crop = DEFAULT_CROP;
   private logo?: Picture;
   /** Une photo plus lente à lire ne doit pas remplacer un choix plus récent. */
   private photoRequest = 0;
@@ -47,7 +56,11 @@ export class GiftCardPreview {
     this.dialog = requireElement(this.root, 'dialog');
     this.largeCanvas = requireElement(this.dialog, 'canvas');
     this.photoInput = requireElement(this.form, 'input[name="photo"]');
-    this.focusInput = requireElement(this.form, '[data-photo-focus]');
+    this.editor = new PhotoEditor(requireElement(this.form, '[data-photo-editor]'), (gesture) => {
+      if (!this.customPhoto) return;
+      this.crop = moveCrop(this.design, this.customPhoto, this.crop, gesture);
+      this.render();
+    });
     this.message = requireElement(this.form, 'textarea[name="message"]');
 
     this.suggestMessage();
@@ -61,6 +74,7 @@ export class GiftCardPreview {
       if (target === this.photoInput) void this.changePhoto();
     });
     order.onChange = () => this.render();
+    requireElement(this.form, '[data-photo-adjust]').addEventListener('click', () => this.adjustPhoto());
     requireElement(this.form, '[data-photo-remove]').addEventListener('click', () => {
       this.photoInput.value = '';
       this.setPhoto(undefined);
@@ -153,13 +167,15 @@ export class GiftCardPreview {
   private render(): void {
     this.paint(this.canvas);
     if (this.dialog.open) this.paint(this.largeCanvas);
+    if (this.editor.isOpen) this.paint(this.editor.canvas);
   }
 
   private paint(canvas: HTMLCanvasElement): void {
     const card = this.card(this.selected);
     card.photo = this.customPhoto;
-    card.photoFocus = this.focusInput.valueAsNumber / 100;
+    card.photoCrop = this.crop;
     drawGiftCard(canvas, card);
+    if (canvas === this.editor.canvas) return;
     const { title, message, flight } = card;
     const recipient = card.recipient && `${card.recipientLabel} ${card.recipient}`;
     const sender = card.sender && `${card.senderLabel} ${card.sender}`;
@@ -178,7 +194,9 @@ export class GiftCardPreview {
     const request = ++this.photoRequest;
     try {
       const photo = await readPhoto(file);
-      if (request === this.photoRequest) this.setPhoto(photo);
+      if (request !== this.photoRequest) return;
+      this.setPhoto(photo);
+      this.adjustPhoto();
     } catch {
       if (request !== this.photoRequest) return;
       this.photoInput.value = '';
@@ -187,13 +205,17 @@ export class GiftCardPreview {
     }
   }
 
+  private adjustPhoto(): void {
+    this.editor.open();
+    this.render();
+  }
+
   private setPhoto(photo: Picture | undefined): void {
     this.photoRequest++;
     this.customPhoto = photo;
-    // En hauteur, les visages sont plutôt vers le haut ; en largeur, au centre.
-    if (photo) this.focusInput.value = photo.height > photo.width ? '20' : '50';
+    this.crop = DEFAULT_CROP;
     setFieldError(this.form, 'photo', '');
-    for (const element of this.form.querySelectorAll<HTMLElement>('[data-photo-remove], [data-photo-move]')) {
+    for (const element of this.form.querySelectorAll<HTMLElement>('[data-photo-remove], [data-photo-adjust]')) {
       element.hidden = !photo;
     }
     const label = requireElement<HTMLElement>(this.form, '[data-photo-label]');
