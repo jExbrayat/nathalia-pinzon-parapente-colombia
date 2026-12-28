@@ -1969,11 +1969,6 @@ select.input {
   border-top: 1px solid var(--line-strong);
 }
 
-.gift-bar[data-keyboard] {
-  --card-height: 6.75rem;
-  padding-block: var(--space-2);
-}
-
 html:has(.gift-bar) {
   scroll-padding-bottom: 14rem;
 }

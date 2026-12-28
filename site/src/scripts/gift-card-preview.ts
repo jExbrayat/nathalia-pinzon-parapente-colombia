@@ -87,7 +87,6 @@ export class GiftCardPreview {
     this.dialog.addEventListener('click', ({ target }) => {
       if (target === this.dialog) this.dialog.close();
     });
-    this.followKeyboard();
     void this.start();
   }
 
@@ -111,25 +110,6 @@ export class GiftCardPreview {
     ]);
     this.render();
     for (const input of this.form.querySelectorAll<HTMLInputElement>('input[name="design"]')) this.renderThumbnail(input);
-  }
-
-  /** Sur téléphone, le clavier recouvre le bas de l'écran : le bandeau remonte juste au-dessus. */
-  private followKeyboard(): void {
-    const viewport = window.visualViewport;
-    if (!viewport) return;
-    const update = () => {
-      // Page zoomée au doigt : on laisse le bandeau en place.
-      const hidden = viewport.scale > 1.05 ? 0 : window.innerHeight - viewport.height - viewport.offsetTop;
-      const open = hidden > 120;
-      const opening = open && !this.root.hasAttribute('data-keyboard');
-      this.root.toggleAttribute('data-keyboard', open);
-      this.root.style.bottom = open ? `${Math.round(hidden)}px` : '';
-      if (!opening || !document.activeElement) return;
-      const covered = document.activeElement.getBoundingClientRect().bottom + 16 - this.root.getBoundingClientRect().top;
-      if (covered > 0) window.scrollBy(0, covered);
-    };
-    viewport.addEventListener('resize', update);
-    viewport.addEventListener('scroll', update);
   }
 
   /** Change le message proposé, sauf si le client a écrit le sien. */
