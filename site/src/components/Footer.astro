@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import logo from '@/assets/images/logo-parapente-colombia.png';
+import logo from '@/assets/images/logo-parapente-colombia-original.jpg';
 import { site } from '@/config/site';
 import { getUi } from '@/i18n';
 import type { Locale } from '@/i18n/locales';
@@ -26,7 +26,7 @@ const explore = ['tandem', 'school', 'sites', 'workshop', 'about', 'contact'] as
     </div>
     <div class="site-footer__grid">
       <a class="site-footer__logo" href={localizedPath('home', locale)}>
-        <Image src={logo} alt={`${site.name}, ${ui.nav.home}`} width={121} densities={[1, 2]} />
+        <Image src={logo} alt={`${site.name}, ${ui.nav.home}`} width={136} densities={[1, 2]} />
       </a>
       <div>
         <h3>{ui.footer.explore}</h3>

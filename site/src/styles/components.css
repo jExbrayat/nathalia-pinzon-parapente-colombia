@@ -1753,9 +1753,18 @@ select.input {
   border-top: 1px solid var(--rule);
 }
 
+/* Original logo on its white background: its clouds are white and would vanish on blue. */
+.site-footer__logo {
+  justify-self: start;
+  align-self: start;
+  padding: var(--space-3);
+  background: #fff;
+  border-radius: var(--radius);
+}
+
 .site-footer__logo img {
-  width: auto;
-  height: 7rem;
+  width: 8.5rem;
+  height: auto;
 }
 
 .site-footer h3 {
