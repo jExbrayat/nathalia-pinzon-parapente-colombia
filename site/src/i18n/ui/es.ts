@@ -70,7 +70,7 @@ export const es = {
   home: {
     title: 'Vuela sobre Santander',
     intro:
-      'Vuelos en parapente biplaza con pilotos certificados, sobre la Mesa de Ruitoque y el valle de Floridablanca. Sin experiencia previa.',
+      'Vuelos en parapente biplaza con pilotos certificados, sobre la Mesa de Ruitoque y el valle de Floridablanca. ¡Puedes venir sin experiencia!',
     facts: [
       { value: '+10', label: 'años de experiencia por piloto' },
       { value: '90 %', label: 'de los días del año son volables' },

@@ -71,7 +71,7 @@ export const en: UiDictionary = {
   home: {
     title: 'Fly over Santander',
     intro:
-      'Tandem paragliding flights with certified pilots over the Ruitoque plateau and the Floridablanca valley. No experience needed.',
+      'Tandem paragliding flights with certified pilots over the Ruitoque plateau and the Floridablanca valley. No experience? Come along!',
     facts: [
       { value: '10+', label: 'years of experience per pilot' },
       { value: '90%', label: 'of days in the year are flyable' },
