@@ -1768,7 +1768,7 @@ select.input {
 .design canvas {
   grid-column: 1 / -1;
   width: 100%;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 148 / 105;
   background: var(--sky);
 }
 
@@ -1840,31 +1840,106 @@ select.input {
   cursor: pointer;
 }
 
-.gift-preview {
-  max-width: 34rem;
-}
-
-.gift-preview__move {
+.photo-field__move {
   display: grid;
-  gap: var(--space-1);
-  margin-bottom: var(--space-5);
-  font-weight: 650;
 }
 
-.gift-preview__move input {
+.photo-field__move input {
   width: 100%;
   min-height: var(--tap);
   accent-color: var(--blue-deep);
 }
 
-.gift-preview__card {
+/* The postcard stays in view at the bottom of the screen while the form is filled in. */
+.gift-bar {
+  --card-height: clamp(6rem, 19vh, 11.5rem);
+  position: fixed;
+  inset: auto 0 0;
+  z-index: var(--z-bar);
+  padding-block: var(--space-3) calc(var(--space-3) + env(safe-area-inset-bottom));
+  background: var(--sky);
+  border-top: 1px solid var(--line-strong);
+}
+
+.gift-bar[data-keyboard] {
+  --card-height: 6.75rem;
+  padding-block: var(--space-2);
+}
+
+html:has(.gift-bar) {
+  scroll-padding-bottom: 14rem;
+}
+
+body:has(.gift-bar) {
+  padding-bottom: calc(clamp(6rem, 19vh, 11.5rem) + 1.5rem + env(safe-area-inset-bottom));
+}
+
+.gift-bar__inner {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+}
+
+.gift-bar__card {
+  flex: none;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: var(--shadow-float);
+  cursor: zoom-in;
+}
+
+.gift-bar__card canvas {
+  display: block;
+  width: auto;
+  height: var(--card-height);
+  aspect-ratio: 148 / 105;
+}
+
+.gift-bar__side {
+  display: grid;
+  justify-items: start;
+  min-width: 0;
+}
+
+.gift-bar h2 {
+  font-size: var(--text-base);
+  line-height: 1.2;
+}
+
+.gift-bar__action {
+  min-height: var(--tap);
+  padding: 0;
+  font-size: var(--text-sm);
+  text-align: left;
+  color: var(--link);
+  text-decoration: underline;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.gift-dialog {
+  width: min(60rem, 100% - 1.5rem);
+  max-width: none;
+  max-height: calc(100% - 1.5rem);
+  margin: auto;
+  padding: var(--space-4);
+  background: var(--white);
+  border: 0;
+  border-radius: var(--radius);
+}
+
+.gift-dialog::backdrop {
+  background: rgb(10 39 57 / 0.7);
+}
+
+.gift-dialog canvas {
   display: block;
   width: 100%;
+  max-width: calc((100vh - 9rem) * 1.41);
   height: auto;
-  margin-bottom: var(--space-5);
-  background: var(--sky);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-float);
+  margin: 0 auto var(--space-4);
 }
 
 /* ==== FAQ ==== */

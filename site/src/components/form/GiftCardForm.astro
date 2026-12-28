@@ -38,15 +38,15 @@ const { form, gift } = getUi(locale);
         {API_MODE !== 'off' && <LiveContactFields locale={locale} />}
       </div>
     </fieldset>
-    <GiftCardPreview locale={locale} />
   </div>
   <OrderSummary
     locale={locale}
     title={form.giftSummary}
-    notice={form.giftNotice}
+    notice={`${form.giftNotice} ${gift.downloadHint}`}
     seatsLabel={gift.quantity.seats}
     submitLabel={form.submitGiftLive}
   />
+  <GiftCardPreview locale={locale} />
 </FormShell>
 <script>
   import '@/scripts/gift-card-form';

@@ -1,4 +1,5 @@
 ---
+/** Aperçu de la carte, toujours visible en bas de l'écran, et sa vue agrandie. */
 import { getImage } from 'astro:assets';
 import logo from '@/assets/images/logo-parapente-colombia-letras.png';
 import { getUi } from '@/i18n';
@@ -11,24 +12,32 @@ const { gift } = getUi(Astro.props.locale);
 const { src } = await getImage({ src: logo, width: 420 });
 ---
 <section
-  class="step gift-preview"
+  class="gift-bar"
   aria-labelledby="gift-preview-title"
   data-gift-preview
   data-logo={src}
   data-to={gift.to}
   data-from={gift.from}
-  data-recipient-placeholder={gift.recipientPlaceholder}
   data-flight={gift.flight}
   data-flights={gift.flights}
   data-validity={gift.validity}
   data-filename={gift.filename}
 >
-  <h2 class="step__title" id="gift-preview-title">{gift.preview}</h2>
-  <canvas class="gift-preview__card" width="1080" height="1350" role="img" aria-label={gift.voucher}></canvas>
-  <label class="gift-preview__move" data-photo-move hidden>
-    <span>{gift.photoMove}</span>
-    <input type="range" min="0" max="100" value="50" data-photo-focus />
-  </label>
-  <button class="btn btn--dark" type="button" data-gift-download>{gift.download}</button>
-  <p class="field__hint">{gift.downloadHint}</p>
+  <div class="container gift-bar__inner">
+    <button class="gift-bar__card" type="button" data-gift-enlarge aria-label={gift.enlarge}>
+      <canvas width="1480" height="1050" role="img" aria-label={gift.voucher}></canvas>
+    </button>
+    <div class="gift-bar__side">
+      <h2 id="gift-preview-title">{gift.preview}</h2>
+      <button class="gift-bar__action" type="button" data-gift-enlarge>{gift.enlarge}</button>
+      <button class="gift-bar__action" type="button" data-gift-download>{gift.save}</button>
+    </div>
+  </div>
+  <dialog class="gift-dialog" aria-label={gift.voucher}>
+    <canvas width="1480" height="1050" role="img" aria-label={gift.voucher}></canvas>
+    <div class="actions">
+      <button class="btn btn--dark" type="button" data-gift-download>{gift.download}</button>
+      <button class="gift-bar__action" type="button" data-gift-close>{gift.close}</button>
+    </div>
+  </dialog>
 </section>

@@ -4,15 +4,17 @@
  */
 import type { GiftDesignId } from '@/data/gift-cards';
 
-export const CARD_WIDTH = 1080;
-export const CARD_HEIGHT = 1350;
+/** Carte postale A6 couchée (148 × 105 mm) : imprimable telle quelle. */
+export const CARD_WIDTH = 1480;
+export const CARD_HEIGHT = 1050;
 
 export type Picture = HTMLImageElement | ImageBitmap | HTMLCanvasElement;
 export interface GiftCard {
   design: GiftDesignId;
   title: string;
-  /** Déjà formaté : « Para Laura ». */
+  recipientLabel: string;
   recipient: string;
+  senderLabel: string;
   sender: string;
   message: string;
   flight: string;
@@ -93,22 +95,23 @@ function wrap(ctx: Ctx, text: string, width: number): string[] {
 }
 
 /** Écrit dans la boîte en réduisant la taille si besoin. Renvoie le bas du texte. */
-function drawText(ctx: Ctx, text: string, box: Box, style: TextStyle, align: 'left' | 'center' = 'left'): number {
+function drawText(ctx: Ctx, text: string, box: Box, style: TextStyle): number {
   if (!text) return box.y;
   let { size } = style;
   let lines: string[] = [];
   for (; ; size -= 2) {
     ctx.font = `${style.weight} ${size}px ${style.family}`;
     lines = wrap(ctx, text, box.w);
-    if (lines.length * size * style.leading <= box.h || size <= style.minSize) break;
+    const wholeWords = text.split(/\s+/).every((word) => ctx.measureText(word).width <= box.w);
+    if ((wholeWords && lines.length * size * style.leading <= box.h) || size <= style.minSize) break;
   }
   const step = size * style.leading;
   lines = lines.slice(0, Math.max(1, Math.floor(box.h / step)));
   ctx.fillStyle = style.color;
-  ctx.textAlign = align;
+  ctx.textAlign = 'left';
   ctx.textBaseline = 'alphabetic';
   lines.forEach((line, index) => {
-    ctx.fillText(line, align === 'center' ? box.x + box.w / 2 : box.x, box.y + index * step + size * 0.85);
+    ctx.fillText(line, box.x, box.y + index * step + size * 0.85);
   });
   return box.y + lines.length * step;
 }
@@ -117,35 +120,91 @@ interface Palette {
   title: string;
   text: string;
   rule: string;
+  /** Fond autour du timbre, pour ses dentelures. */
+  background: string;
 }
 
-/** Titre, destinataire, message, puis vol et logo calés en bas. Commun à tous les modèles. */
-function drawTexts(ctx: Ctx, card: GiftCard, box: Box, palette: Palette, align: 'left' | 'center' = 'left'): void {
-  const bottom = box.y + box.h;
-  const footer = bottom - 116;
-  const display = { weight: 600, family: DISPLAY, leading: 1.1 };
-  const body = { weight: 500, family: BODY, leading: 1.35, color: palette.text };
+/** Côté image, à gauche. Le côté écrit occupe le reste. */
+const PANEL: Box = { x: 0, y: 0, w: 640, h: CARD_HEIGHT };
+const WRITING = { x: 700, w: CARD_WIDTH - 700 - 60 };
+const STAMP: Box = { x: CARD_WIDTH - 60 - 212, y: 56, w: 212, h: 170 };
 
-  let y = drawText(ctx, card.title, { ...box, h: 90 }, { ...display, size: 78, minSize: 44, color: palette.title }, align);
-  y = drawText(ctx, card.recipient, { ...box, y: y + 12, h: 62 }, { ...display, size: 52, minSize: 28, color: palette.text }, align);
-  const senderHeight = card.sender ? 50 : 0;
-  y = drawText(
-    ctx,
-    card.message,
-    { ...box, y: y + 18, h: footer - 24 - senderHeight - (y + 18) },
-    { ...body, size: 40, minSize: 22 },
-    align,
-  );
-  drawText(ctx, card.sender, { ...box, y: y + 4, h: senderHeight }, { ...body, weight: 700, size: 34, minSize: 22 }, align);
+/** Timbre dentelé avec le logo, et son cachet. */
+function drawStamp(ctx: Ctx, logo: Picture | undefined, { background, text }: Palette): void {
+  const { x, y, w, h } = STAMP;
+  ctx.fillStyle = COLORS.white;
+  ctx.fillRect(x, y, w, h);
+  ctx.fillStyle = background;
+  ctx.beginPath();
+  const hole = (cx: number, cy: number) => {
+    ctx.moveTo(cx + 6, cy);
+    ctx.arc(cx, cy, 6, 0, Math.PI * 2);
+  };
+  const [columns, rows] = [10, 8];
+  for (let i = 0; i <= columns; i++) [y, y + h].forEach((cy) => hole(x + (i * w) / columns, cy));
+  for (let i = 0; i <= rows; i++) [x, x + w].forEach((cx) => hole(cx, y + (i * h) / rows));
+  ctx.fill();
+  if (logo) {
+    const width = w - 40;
+    const height = (logo.height / logo.width) * width;
+    ctx.drawImage(logo, x + 20, y + (h - height) / 2, width, height);
+  }
+  ctx.save();
+  ctx.globalAlpha = 0.55;
+  ctx.strokeStyle = text;
+  ctx.lineWidth = 4;
+  for (const radius of [46, 32]) {
+    ctx.beginPath();
+    ctx.arc(x + 14, y + h + 2, radius, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  for (let row = 0; row < 3; row++) {
+    ctx.beginPath();
+    for (let step = 0; step <= 40; step++) {
+      ctx.lineTo(x + 66 + step * 4, y + h - 12 + row * 15 + Math.sin(step / 3) * 4);
+    }
+    ctx.stroke();
+  }
+  ctx.restore();
+}
 
-  ctx.fillStyle = palette.rule;
-  ctx.fillRect(box.x, footer, box.w, 2);
-  const logoHeight = 92;
-  const logoWidth = card.logo ? (card.logo.width / card.logo.height) * logoHeight : 0;
-  if (card.logo) ctx.drawImage(card.logo, box.x + box.w - logoWidth, footer + 24, logoWidth, logoHeight);
-  const left = { ...box, w: box.w - logoWidth - 32 };
-  drawText(ctx, card.flight, { ...left, y: footer + 28, h: 50 }, { ...body, weight: 700, size: 36, minSize: 24 });
-  drawText(ctx, card.validity, { ...left, y: footer + 80, h: 34 }, { ...body, size: 24, minSize: 18 });
+/** Côté écrit : titre, timbre, message, puis les lignes « Para », « De parte de » et le vol. */
+function drawWriting(ctx: Ctx, card: GiftCard, palette: Palette): void {
+  const { x, w } = WRITING;
+  const display = { weight: 600, family: DISPLAY, leading: 1.08 };
+  const body = { weight: 500, family: BODY, leading: 1.28, color: palette.text };
+
+  drawStamp(ctx, card.logo, palette);
+  const titleWidth = STAMP.x - 60 - x;
+  const titleEnd = drawText(ctx, card.title, { x, y: 50, w: titleWidth, h: 240 }, { ...display, size: 100, minSize: 60, color: palette.title });
+
+  const rows = [
+    { label: card.recipientLabel, value: card.recipient },
+    { label: card.senderLabel, value: card.sender },
+    { label: '', value: card.flight },
+  ];
+  const [rowHeight, rowsEnd] = [88, 960];
+  const rowsStart = rowsEnd - rows.length * rowHeight;
+  rows.forEach(({ label, value }, index) => {
+    const y = rowsStart + index * rowHeight;
+    ctx.font = `500 36px ${BODY}`;
+    const labelWidth = label ? ctx.measureText(label).width + 20 : 0;
+    const base = y + rowHeight - 16;
+    ctx.fillStyle = palette.text;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillText(label, x, base);
+    let size = 54;
+    do ctx.font = `600 ${size}px ${DISPLAY}`;
+    while (ctx.measureText(value).width > w - labelWidth && (size -= 2) > 20);
+    ctx.fillText(value, x + labelWidth, base);
+    ctx.fillStyle = palette.rule;
+    ctx.fillRect(x, y + rowHeight - 3, w, 3);
+  });
+  drawText(ctx, card.validity, { x, y: rowsEnd + 16, w, h: 40 }, { ...body, size: 28, minSize: 20 });
+
+  const messageStart = Math.max(titleEnd, STAMP.y + STAMP.h + 50) + 22;
+  drawText(ctx, card.message, { x, y: messageStart, w, h: rowsStart - messageStart }, { ...body, size: 56, minSize: 30 });
 }
 
 function polygon(ctx: Ctx, color: string, points: readonly (readonly [number, number])[]): void {
@@ -184,9 +243,9 @@ function drawRays(ctx: Ctx, { x, y, w, h }: Box): void {
 /** Guirlande de fanions. */
 function drawBunting(ctx: Ctx, y: number, sag: number, offset: number): void {
   const colors = [COLORS.yellow, COLORS.white, COLORS.red, COLORS.yellow, COLORS.blue];
-  const height = (x: number) => y + sag * (1 - ((x - CARD_WIDTH / 2) / (CARD_WIDTH / 2)) ** 2);
+  const height = (x: number) => y + sag * (1 - ((x - PANEL.w / 2) / (PANEL.w / 2)) ** 2);
   const width = 88;
-  for (let index = -1; index * 108 < CARD_WIDTH + 108; index++) {
+  for (let index = -1; index * 108 < PANEL.w + 108; index++) {
     const x = index * 108 + offset;
     const [a, b] = [height(x), height(x + width)];
     polygon(ctx, colors[(index + 5) % colors.length] ?? COLORS.yellow, [
@@ -198,17 +257,17 @@ function drawBunting(ctx: Ctx, y: number, sag: number, offset: number): void {
   ctx.strokeStyle = COLORS.white;
   ctx.lineWidth = 5;
   ctx.beginPath();
-  for (let x = 0; x <= CARD_WIDTH; x += 20) ctx.lineTo(x, height(x));
+  for (let x = 0; x <= PANEL.w; x += 20) ctx.lineTo(x, height(x));
   ctx.stroke();
 }
 
 /** Frise géométrique peinte, comme sur les chivas. */
 function drawChivaBand(ctx: Ctx, y: number, height: number): void {
   ctx.fillStyle = COLORS.red;
-  ctx.fillRect(0, y, CARD_WIDTH, height);
+  ctx.fillRect(0, y, PANEL.w, height);
   const step = 90;
   const middle = y + height / 2;
-  for (let x = 0; x < CARD_WIDTH; x += step) {
+  for (let x = 0; x < PANEL.w; x += step) {
     const diamond = (half: number, color: string) =>
       polygon(ctx, color, [
         [x + step / 2, middle - (half * height) / step],
@@ -221,8 +280,8 @@ function drawChivaBand(ctx: Ctx, y: number, height: number): void {
     diamond(12, COLORS.white);
   }
   ctx.fillStyle = COLORS.night;
-  ctx.fillRect(0, y - 6, CARD_WIDTH, 6);
-  ctx.fillRect(0, y + height, CARD_WIDTH, 6);
+  ctx.fillRect(0, y - 6, PANEL.w, 6);
+  ctx.fillRect(0, y + height, PANEL.w, 6);
 }
 
 function heartPath(ctx: Ctx, { x, y, w, h }: Box): void {
@@ -238,14 +297,6 @@ function heartPath(ctx: Ctx, { x, y, w, h }: Box): void {
   ctx.bezierCurveTo(px(1), py(0.64), px(0.64), py(0.86), px(0.5), py(1));
   ctx.closePath();
 }
-
-const MARGIN = 72;
-const textBox = (y: number, bottom = 60): Box => ({
-  x: MARGIN,
-  y,
-  w: CARD_WIDTH - MARGIN * 2,
-  h: CARD_HEIGHT - bottom - y,
-});
 
 /* Dessins affichés quand le client n'ajoute pas de photo. */
 
@@ -311,8 +362,8 @@ function drawTandem(ctx: Ctx, cx: number, top: number, width: number, colors: re
 
 /** Crête de montagne : une ligne brisée remplie jusqu'à `bottom`. */
 function drawRidge(ctx: Ctx, color: string, bottom: number, heights: readonly number[]): void {
-  const step = CARD_WIDTH / (heights.length - 1);
-  polygon(ctx, color, [[0, bottom], ...heights.map((y, index) => [index * step, y] as const), [CARD_WIDTH, bottom]]);
+  const step = PANEL.w / (heights.length - 1);
+  polygon(ctx, color, [[0, bottom], ...heights.map((y, index) => [index * step, y] as const), [PANEL.w, bottom]]);
 }
 
 function drawBalloon(ctx: Ctx, x: number, y: number, radius: number, color: string, [tx, ty]: readonly [number, number]): void {
@@ -331,99 +382,107 @@ function drawBalloon(ctx: Ctx, x: number, y: number, radius: number, color: stri
 
 const TRICOLOR = [COLORS.yellow, COLORS.yellow, COLORS.yellow, COLORS.blue, COLORS.blue, COLORS.red, COLORS.red];
 
-const painters: Record<GiftDesignId, (ctx: Ctx, card: GiftCard) => void> = {
-  classic(ctx, card) {
-    const picture = { x: 0, y: 0, w: CARD_WIDTH, h: 740 };
-    ctx.fillStyle = COLORS.yellow;
-    ctx.fillRect(0, 0, CARD_WIDTH, CARD_HEIGHT);
-    drawRays(ctx, { x: 0, y: picture.h, w: CARD_WIDTH, h: CARD_HEIGHT - picture.h });
-    if (card.photo) {
-      drawCover(ctx, card.photo, picture, card.photoFocus);
-    } else {
-      ctx.fillStyle = COLORS.sky;
-      ctx.fillRect(0, 0, CARD_WIDTH, picture.h);
-      drawRidge(ctx, '#8fb6cc', picture.h, [560, 500, 530, 440, 490, 420, 480, 520, 470]);
-      drawRidge(ctx, COLORS.blue, picture.h, [600, 640, 570, 610, 650, 600, 540, 590, 560]);
+interface Design {
+  palette: Palette;
+  /** Dessine le côté image, déjà détouré. */
+  panel(ctx: Ctx, card: GiftCard): void;
+  /** Motif derrière le texte. */
+  pattern?(ctx: Ctx, box: Box): void;
+}
+
+function fillPanel(ctx: Ctx, color: string): void {
+  ctx.fillStyle = color;
+  ctx.fillRect(PANEL.x, PANEL.y, PANEL.w, PANEL.h);
+}
+
+const { night, deep, blue, red, yellow, white, blush } = COLORS;
+
+const designs: Record<GiftDesignId, Design> = {
+  classic: {
+    palette: { title: night, text: night, rule: night, background: yellow },
+    pattern: drawRays,
+    panel(ctx, card) {
+      if (card.photo) return drawCover(ctx, card.photo, PANEL, card.photoFocus);
+      fillPanel(ctx, COLORS.sky);
+      drawRidge(ctx, '#8fb6cc', PANEL.h, [760, 690, 730, 610, 680, 590, 670, 720]);
+      drawRidge(ctx, blue, PANEL.h, [820, 870, 790, 850, 890, 800, 760, 830]);
       // La mesa : un plateau, comme Ruitoque.
-      drawRidge(ctx, COLORS.deep, picture.h, [650, 655, 660, 690, 712, 700, 716, 690, 705]);
-      drawTandem(ctx, 520, 84, 620, TRICOLOR, COLORS.night, [COLORS.red, COLORS.yellow]);
-    }
-    drawTexts(ctx, card, textBox(800), { title: COLORS.night, text: COLORS.night, rule: COLORS.night });
+      drawRidge(ctx, deep, PANEL.h, [900, 905, 912, 960, 985, 965, 990, 970]);
+      drawTandem(ctx, 320, 150, 560, TRICOLOR, night, [red, yellow]);
+    },
   },
-  birthday(ctx, card) {
-    // La guirlande pend surtout sur le bandeau bleu, pour ne pas cacher un visage.
-    const picture = { x: 0, y: 96, w: CARD_WIDTH, h: 664 };
-    ctx.fillStyle = COLORS.deep;
-    ctx.fillRect(0, 0, CARD_WIDTH, CARD_HEIGHT);
-    if (card.photo) {
-      drawCover(ctx, card.photo, picture, card.photoFocus);
-    } else {
-      const knot = [568, 632] as const;
-      drawBalloon(ctx, 150, 400, 62, COLORS.red, knot);
-      drawBalloon(ctx, 262, 480, 56, COLORS.yellow, knot);
-      drawBalloon(ctx, 128, 556, 50, COLORS.skyStrong, knot);
-      drawTandem(ctx, 610, 150, 590, [COLORS.yellow, COLORS.red, COLORS.yellow, COLORS.white, COLORS.yellow, COLORS.red, COLORS.yellow], COLORS.white, [COLORS.yellow, COLORS.red]);
-    }
-    drawBunting(ctx, -6, 40, 10);
-    drawTexts(ctx, card, textBox(796), { title: COLORS.yellow, text: COLORS.white, rule: 'rgb(255 255 255 / 0.4)' });
-  },
-  love(ctx, card) {
-    ctx.fillStyle = COLORS.blush;
-    ctx.fillRect(0, 0, CARD_WIDTH, CARD_HEIGHT);
-    const heart = { x: 140, y: 48, w: 800, h: 700 };
-    ctx.save();
-    heartPath(ctx, heart);
-    ctx.lineWidth = 28;
-    ctx.strokeStyle = COLORS.red;
-    ctx.stroke();
-    ctx.clip();
-    if (card.photo) {
-      drawCover(ctx, card.photo, heart, card.photoFocus);
-    } else {
-      ctx.fillStyle = COLORS.red;
-      ctx.fillRect(heart.x, heart.y, heart.w, heart.h);
-      const { white, blush } = COLORS;
-      drawTandem(ctx, CARD_WIDTH / 2, 196, 500, [white, blush, white, blush, white, blush, white], white, [COLORS.yellow, blush]);
-    }
-    ctx.restore();
-    drawTexts(ctx, card, textBox(794), { title: COLORS.red, text: COLORS.night, rule: COLORS.red }, 'center');
-  },
-  friend(ctx, card) {
-    ctx.fillStyle = COLORS.paper;
-    ctx.fillRect(0, 0, CARD_WIDTH, CARD_HEIGHT);
-    const band = card.photo ? 560 : 640;
-    ctx.fillStyle = COLORS.blue;
-    ctx.fillRect(0, 0, CARD_WIDTH, band);
-    if (!card.photo) {
-      // Deux parceros, deux voiles.
-      drawRidge(ctx, COLORS.deep, band, [560, 520, 548, 490, 530, 570, 540, 500, 535]);
-      const wings = [
-        { x: 330, y: 70, width: 480, colors: [COLORS.yellow, COLORS.red, COLORS.yellow, COLORS.red, COLORS.yellow], helmet: COLORS.yellow },
-        { x: 800, y: 210, width: 380, colors: [COLORS.white, COLORS.yellow, COLORS.white, COLORS.yellow, COLORS.white], helmet: COLORS.red },
-      ];
-      for (const { x, y, width, colors, helmet } of wings) {
-        const [hx, hy] = drawWing(ctx, x, y, width, colors, COLORS.white);
-        drawFlyer(ctx, hx, hy, width * 0.22, COLORS.white, helmet);
+  birthday: {
+    palette: { title: yellow, text: white, rule: 'rgb(255 255 255 / 0.45)', background: deep },
+    panel(ctx, card) {
+      // La guirlande pend surtout au-dessus de la photo, pour ne pas cacher un visage.
+      fillPanel(ctx, blue);
+      if (card.photo) {
+        drawCover(ctx, card.photo, { ...PANEL, y: 100, h: PANEL.h - 100 }, card.photoFocus);
+      } else {
+        const knot = [330, 742] as const;
+        drawBalloon(ctx, 110, 640, 60, red, knot);
+        drawBalloon(ctx, 214, 726, 52, yellow, knot);
+        drawBalloon(ctx, 92, 812, 48, COLORS.skyStrong, knot);
+        drawTandem(ctx, 350, 270, 540, [yellow, red, yellow, white, yellow, red, yellow], white, [yellow, red]);
       }
-    }
-    drawChivaBand(ctx, band, 90);
-    if (card.photo) {
-      // Photo collée de travers, comme un tirage papier.
-      const print = { w: 760, h: 670 };
+      drawBunting(ctx, 4, 36, 0);
+    },
+  },
+  love: {
+    palette: { title: red, text: night, rule: red, background: blush },
+    panel(ctx, card) {
+      fillPanel(ctx, red);
+      const heart = { x: 44, y: 262, w: 552, h: 510 };
       ctx.save();
-      ctx.translate(CARD_WIDTH / 2, 392);
-      ctx.rotate(-0.045);
-      ctx.shadowColor = 'rgb(10 39 57 / 0.35)';
-      ctx.shadowBlur = 28;
-      ctx.shadowOffsetY = 10;
-      ctx.fillStyle = COLORS.white;
-      ctx.fillRect(-print.w / 2, -print.h / 2, print.w, print.h);
-      ctx.shadowColor = 'transparent';
-      const frame = { x: -print.w / 2 + 26, y: -print.h / 2 + 26, w: print.w - 52, h: print.h - 52 };
-      drawCover(ctx, card.photo, frame, card.photoFocus);
+      heartPath(ctx, heart);
+      ctx.lineWidth = 24;
+      ctx.strokeStyle = white;
+      ctx.stroke();
+      ctx.clip();
+      if (card.photo) {
+        drawCover(ctx, card.photo, heart, card.photoFocus);
+      } else {
+        ctx.fillStyle = blush;
+        ctx.fillRect(heart.x, heart.y, heart.w, heart.h);
+        drawTandem(ctx, PANEL.w / 2, 370, 360, [red, white, red, white, red, white, red], night, [red, yellow]);
+      }
       ctx.restore();
-    }
-    drawTexts(ctx, card, textBox(794), { title: COLORS.red, text: COLORS.night, rule: COLORS.night });
+    },
+  },
+  friend: {
+    palette: { title: red, text: night, rule: night, background: COLORS.paper },
+    panel(ctx, card) {
+      const band = 930;
+      fillPanel(ctx, blue);
+      if (card.photo) {
+        // Photo collée de travers, comme un tirage papier.
+        const print = { w: 530, h: 740 };
+        ctx.save();
+        ctx.translate(PANEL.w / 2, 460);
+        ctx.rotate(-0.045);
+        ctx.shadowColor = 'rgb(10 39 57 / 0.35)';
+        ctx.shadowBlur = 28;
+        ctx.shadowOffsetY = 10;
+        ctx.fillStyle = white;
+        ctx.fillRect(-print.w / 2, -print.h / 2, print.w, print.h);
+        ctx.shadowColor = 'transparent';
+        const frame = { x: -print.w / 2 + 24, y: -print.h / 2 + 24, w: print.w - 48, h: print.h - 48 };
+        drawCover(ctx, card.photo, frame, card.photoFocus);
+        ctx.restore();
+      } else {
+        // Deux parceros, deux voiles.
+        drawRidge(ctx, deep, band, [830, 780, 815, 740, 790, 850, 800, 760]);
+        const wings = [
+          { x: 245, y: 80, width: 420, colors: [yellow, red, yellow, red, yellow], helmet: yellow },
+          { x: 440, y: 480, width: 330, colors: [white, yellow, white, yellow, white], helmet: red },
+        ];
+        for (const { x, y, width, colors, helmet } of wings) {
+          const [hx, hy] = drawWing(ctx, x, y, width, colors, white);
+          drawFlyer(ctx, hx, hy, width * 0.22, white, helmet);
+        }
+      }
+      drawChivaBand(ctx, band, PANEL.h - band);
+    },
   },
 };
 
@@ -432,5 +491,15 @@ export function drawGiftCard(canvas: HTMLCanvasElement, card: GiftCard): void {
   if (!ctx) return;
   ctx.setTransform(canvas.width / CARD_WIDTH, 0, 0, canvas.height / CARD_HEIGHT, 0, 0);
   ctx.imageSmoothingQuality = 'high';
-  painters[card.design](ctx, card);
+  const { palette, panel, pattern } = designs[card.design];
+  ctx.fillStyle = palette.background;
+  ctx.fillRect(0, 0, CARD_WIDTH, CARD_HEIGHT);
+  pattern?.(ctx, { x: PANEL.w, y: 0, w: CARD_WIDTH - PANEL.w, h: CARD_HEIGHT });
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(PANEL.x, PANEL.y, PANEL.w, PANEL.h);
+  ctx.clip();
+  panel(ctx, card);
+  ctx.restore();
+  drawWriting(ctx, card, palette);
 }

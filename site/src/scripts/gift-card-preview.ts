@@ -29,6 +29,8 @@ export class GiftCardPreview {
   private readonly form: HTMLFormElement;
   private readonly root: HTMLElement;
   private readonly canvas: HTMLCanvasElement;
+  private readonly dialog: HTMLDialogElement;
+  private readonly largeCanvas: HTMLCanvasElement;
   private readonly photoInput: HTMLInputElement;
   private readonly focusInput: HTMLInputElement;
   private readonly message: HTMLTextAreaElement;
@@ -42,6 +44,8 @@ export class GiftCardPreview {
     this.form = order.form;
     this.root = requireElement(this.form, '[data-gift-preview]');
     this.canvas = requireElement(this.root, 'canvas');
+    this.dialog = requireElement(this.root, 'dialog');
+    this.largeCanvas = requireElement(this.dialog, 'canvas');
     this.photoInput = requireElement(this.form, 'input[name="photo"]');
     this.focusInput = requireElement(this.form, '[data-photo-focus]');
     this.message = requireElement(this.form, 'textarea[name="message"]');
@@ -62,7 +66,20 @@ export class GiftCardPreview {
       this.setPhoto(undefined);
       this.photoInput.focus();
     });
-    requireElement(this.root, '[data-gift-download]').addEventListener('click', () => this.download());
+    for (const button of this.root.querySelectorAll('[data-gift-download]')) {
+      button.addEventListener('click', () => this.download());
+    }
+    for (const button of this.root.querySelectorAll('[data-gift-enlarge]')) {
+      button.addEventListener('click', () => {
+        this.dialog.showModal();
+        this.render();
+      });
+    }
+    requireElement(this.dialog, '[data-gift-close]').addEventListener('click', () => this.dialog.close());
+    this.dialog.addEventListener('click', ({ target }) => {
+      if (target === this.dialog) this.dialog.close();
+    });
+    this.followKeyboard();
     void this.start();
   }
 
@@ -88,6 +105,25 @@ export class GiftCardPreview {
     for (const input of this.form.querySelectorAll<HTMLInputElement>('input[name="design"]')) this.renderThumbnail(input);
   }
 
+  /** Sur téléphone, le clavier recouvre le bas de l'écran : le bandeau remonte juste au-dessus. */
+  private followKeyboard(): void {
+    const viewport = window.visualViewport;
+    if (!viewport) return;
+    const update = () => {
+      // Page zoomée au doigt : on laisse le bandeau en place.
+      const hidden = viewport.scale > 1.05 ? 0 : window.innerHeight - viewport.height - viewport.offsetTop;
+      const open = hidden > 120;
+      const opening = open && !this.root.hasAttribute('data-keyboard');
+      this.root.toggleAttribute('data-keyboard', open);
+      this.root.style.bottom = open ? `${Math.round(hidden)}px` : '';
+      if (!opening || !document.activeElement) return;
+      const covered = document.activeElement.getBoundingClientRect().bottom + 16 - this.root.getBoundingClientRect().top;
+      if (covered > 0) window.scrollBy(0, covered);
+    };
+    viewport.addEventListener('resize', update);
+    viewport.addEventListener('scroll', update);
+  }
+
   /** Change le message proposé, sauf si le client a écrit le sien. */
   private suggestMessage(): void {
     const suggestion = this.selected.dataset.message ?? '';
@@ -98,13 +134,15 @@ export class GiftCardPreview {
   private card(input: HTMLInputElement): GiftCard {
     const { dataset } = this.root;
     const { seats, offerLabel } = this.order;
-    const recipient = this.order.value('recipient') || dataset.recipientPlaceholder;
+    const recipient = this.order.value('recipient');
     const sender = this.order.value('name');
     return {
       design: input.value as GiftDesignId,
       title: input.dataset.title ?? '',
-      recipient: `${dataset.to} ${recipient}`,
-      sender: sender && `${dataset.from} ${sender}`,
+      recipientLabel: dataset.to ?? '',
+      recipient,
+      senderLabel: dataset.from ?? '',
+      sender,
       message: this.order.value('message'),
       flight: `${offerLabel} · ${seats} ${seats === 1 ? dataset.flight : dataset.flights}`,
       validity: dataset.validity ?? '',
@@ -113,12 +151,19 @@ export class GiftCardPreview {
   }
 
   private render(): void {
+    this.paint(this.canvas);
+    if (this.dialog.open) this.paint(this.largeCanvas);
+  }
+
+  private paint(canvas: HTMLCanvasElement): void {
     const card = this.card(this.selected);
     card.photo = this.customPhoto;
     card.photoFocus = this.focusInput.valueAsNumber / 100;
-    drawGiftCard(this.canvas, card);
-    const { title, recipient, message, sender, flight } = card;
-    this.canvas.setAttribute('aria-label', [title, recipient, message, sender, flight].filter(Boolean).join('. '));
+    drawGiftCard(canvas, card);
+    const { title, message, flight } = card;
+    const recipient = card.recipient && `${card.recipientLabel} ${card.recipient}`;
+    const sender = card.sender && `${card.senderLabel} ${card.sender}`;
+    canvas.setAttribute('aria-label', [title, message, recipient, sender, flight].filter(Boolean).join('. '));
   }
 
   private renderThumbnail(input: HTMLInputElement): void {
