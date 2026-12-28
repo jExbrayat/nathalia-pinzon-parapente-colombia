@@ -152,7 +152,6 @@ export const en: UiDictionary = {
       'Our pilots have over 10 years of experience and are certified by the Colombian Air Sports Federation.',
     ],
     teamTitle: 'The team',
-    founderTitle: 'Follow Nathalia',
     founderWebsite: 'Her personal website',
     team: [
       {

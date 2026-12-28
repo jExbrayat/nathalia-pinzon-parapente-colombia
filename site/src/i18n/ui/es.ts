@@ -151,7 +151,6 @@ export const es = {
       'Nuestros pilotos tienen más de 10 años de experiencia y están certificados por la Federación Colombiana de Deportes Aéreos.',
     ],
     teamTitle: 'El equipo',
-    founderTitle: 'Sigue a Nathalia',
     founderWebsite: 'Su sitio personal',
     team: [
       {

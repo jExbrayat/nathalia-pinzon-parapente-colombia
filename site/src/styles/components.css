@@ -533,6 +533,14 @@
   }
 }
 
+/* No photo: a plain text band. */
+@media (min-width: 56rem) {
+  .hero--text {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+}
+
 .hero--compact h1 {
   font-size: var(--title-lg);
 }
@@ -1587,6 +1595,24 @@ select.input {
 
   .work-photos figure:nth-child(-n + 2) img {
     aspect-ratio: 1;
+  }
+}
+
+/* ==== Team ==== */
+
+.member {
+  padding-block: var(--space-6);
+  border-top: 1px solid var(--rule);
+}
+
+.member .split__media img {
+  aspect-ratio: 1;
+}
+
+@media (min-width: 56rem) {
+  /* A member without a photo yet stays aligned with the others. */
+  .member__text {
+    grid-column: 2;
   }
 }
 

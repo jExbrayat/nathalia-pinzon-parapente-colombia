@@ -13,23 +13,24 @@ interface Props {
   routeId: RouteId;
   title: string;
   intro: string;
-  photo: PhotoId;
+  /** Sans photo : bandeau de texte seul. */
+  photo?: PhotoId;
   /** Nom court dans le fil d'Ariane, si le titre est un slogan. */
   crumb?: string;
   parent?: { routeId: RouteId; label: string };
 }
 const { locale, routeId, title, intro, photo, parent, crumb = title } = Astro.props;
 const ui = getUi(locale);
-const { focus = '50% 50%' }: PhotoData = photos[photo];
+const image: PhotoData | undefined = photo && photos[photo];
 // Sur téléphone, le cadre est presque carré : une photo horizontale est agrandie pour le remplir.
-const mobileSize = photos[photo].src.width > photos[photo].src.height ? '130vw' : '100vw';
+const mobileSize = image && image.src.width > image.src.height ? '130vw' : '100vw';
 const crumbs = [
   { name: ui.nav.home, path: localizedPath('home', locale) },
   ...(parent ? [{ name: parent.label, path: localizedPath(parent.routeId, locale) }] : []),
   { name: crumb, path: localizedPath(routeId, locale) },
 ];
 ---
-<section class="hero hero--compact on-dark">
+<section class:list={['hero hero--compact on-dark', { 'hero--text': !photo }]}>
   <div class="hero__text">
     <ol class="crumbs">
       {crumbs.map(({ name, path }, index) =>
@@ -40,8 +41,10 @@ const crumbs = [
     <p class="lead">{intro}</p>
     <slot />
   </div>
-  <div class="hero__media" style={`--focus-point:${focus}`}>
-    <Photo id={photo} locale={locale} sizes={`(min-width: 56rem) 55vw, ${mobileSize}`} priority />
-  </div>
+  {photo && (
+    <div class="hero__media" style={`--focus-point:${image?.focus ?? '50% 50%'}`}>
+      <Photo id={photo} locale={locale} sizes={`(min-width: 56rem) 55vw, ${mobileSize}`} priority />
+    </div>
+  )}
 </section>
 <JsonLd data={breadcrumbSchema(crumbs.map(({ name, path }) => ({ name, url: new URL(path, Astro.site) })))} />

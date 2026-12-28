@@ -1,7 +1,6 @@
 /** Fotos del sitio con su texto alternativo. `focus`: punto que debe quedar visible al recortar. */
 import type { ImageMetadata } from 'astro';
 import type { Localized } from '@/i18n/locales';
-import sunset from '@/assets/images/atardecer-silueta.jpg';
 import schoolBlueWing from '@/assets/images/escuela-control-vela-azul.jpg';
 import schoolCity from '@/assets/images/escuela-inflado-sobre-bucaramanga.jpg';
 import schoolValley from '@/assets/images/escuela-inflado-valle.jpg';
@@ -21,6 +20,7 @@ import workshopLines from '@/assets/images/taller-revision-lineas.jpg';
 import workshopSeam from '@/assets/images/taller-revision-costura.jpg';
 import workshopColors from '@/assets/images/taller-vela-multicolor.jpg';
 import workshopWing from '@/assets/images/taller-vela-extendida.jpg';
+import teamNathalia from '@/assets/images/equipo-nathalia-pinzon.jpg';
 import flightForest from '@/assets/images/vuelo-ruitoque-bosque-cenital.jpg';
 import flightOpenArms from '@/assets/images/vuelo-ruitoque-brazos-abiertos.jpg';
 import flightWave from '@/assets/images/vuelo-ruitoque-saludo.jpg';
@@ -35,6 +35,13 @@ export interface PhotoData {
 }
 
 export const photos = {
+  teamNathalia: {
+    src: teamNathalia,
+    alt: {
+      es: 'Nathalia Pinzón con medalla y trofeo de la Copa Florida de Parapente Accuracy 2026',
+      en: 'Nathalia Pinzón with her medal and trophy from the 2026 Florida Paragliding Accuracy Cup',
+    },
+  },
   heartTandem: {
     src: heartTandem,
     focus: '50% 12%',
@@ -128,10 +135,6 @@ export const photos = {
   paramotor: {
     src: paramotor,
     alt: { es: 'Dos personas en paramotor sobre Bucaramanga', en: 'Two people on a paramotor over Bucaramanga' },
-  },
-  sunset: {
-    src: sunset,
-    alt: { es: 'Silueta de un parapente al atardecer', en: 'Silhouette of a paraglider at sunset' },
   },
   shop: {
     src: shop,

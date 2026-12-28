@@ -23,6 +23,7 @@ Principe : demander **par étape**, seulement ce qui sert maintenant. **Jamais d
 - [ ] Logo (fichier original si possible).
 - [ ] Photos et vidéos de bonne qualité (vols, équipe, paysage) : lien Drive / WhatsApp en qualité originale.
 - [ ] Courte présentation de l'agence et de l'équipe (années d'expérience, certifications).
+- [ ] **Membres de l'équipe** : qui sont-ils (nom, rôle, une phrase de présentation) ? Demander une photo de chacun, avec son accord pour la publier → les ajouter dans la section « El equipo » de la page « Quiénes somos » (il manque déjà la photo de César Toro).
 - [ ] Liens Instagram / Facebook / TikTok.
 - [ ] Ce qu'elle aime / n'aime pas dans la maquette.
 
