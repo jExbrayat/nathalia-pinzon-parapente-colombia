@@ -159,9 +159,11 @@
   background: #ea4335;
 }
 
-.icon-link__icon--website {
-  color: var(--ink);
-  background: var(--yellow);
+.icon-link__icon--nathalia img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
 }
 
 /* Strip above the header: networks, visible on arrival. It scrolls away, the header stays. */
