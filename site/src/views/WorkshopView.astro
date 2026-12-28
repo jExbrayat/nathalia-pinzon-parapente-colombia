@@ -8,6 +8,7 @@ import type { ViewProps as Props } from './types';
 
 const { locale, routeId } = Astro.props;
 const ui = getUi(locale);
+const gallery = ['workshopLines', 'workshopRepair', 'workshopFabric', 'workshopReserve', 'workshopPanel'] as const;
 ---
 <BaseLayout locale={locale} routeId={routeId}>
   <PageHero locale={locale} routeId={routeId} title={ui.workshop.title} intro={ui.workshop.intro} photo="workshopWing" />
@@ -17,6 +18,19 @@ const ui = getUi(locale);
       <div class="stack">
         <h2>{ui.workshop.servicesTitle}</h2>
         <ul class="includes">{ui.workshop.services.map((service) => <li>{service}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+  <section class="section section--flush">
+    <div class="container">
+      <div class="section-head"><h2>{ui.workshop.galleryTitle}</h2></div>
+      <div class="work-photos">
+        {gallery.map((id) => (
+          <figure>
+            <Photo id={id} locale={locale} sizes="(min-width: 56rem) 40vw, 100vw" />
+            <figcaption>{ui.workshop.gallery[id]}</figcaption>
+          </figure>
+        ))}
       </div>
     </div>
   </section>

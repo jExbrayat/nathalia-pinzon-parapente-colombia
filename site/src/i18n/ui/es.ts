@@ -24,6 +24,7 @@ export const es = {
     giftFlight: 'Regalar este vuelo',
     seeSites: 'Ver todos los sitios',
     seeFaq: 'Ver todas las preguntas',
+    seeWorkshop: 'Conocer el taller',
     more: 'Más información',
     whatsapp: 'Escribir por WhatsApp',
     askWhatsapp: 'Consultar por WhatsApp',
@@ -109,6 +110,9 @@ export const es = {
     giftText: 'Para un cumpleaños, un aniversario o porque sí. Elige el vuelo, añade un mensaje y nosotros nos encargamos del resto.',
     faqTitle: 'Antes de volar',
     faqText: '¿Otra duda? Escríbenos por WhatsApp.',
+    workshopTitle: 'También cuidamos tu parapente',
+    workshopText:
+      'En nuestro taller de Ruitoque revisamos y reparamos alas, líneas, sillas y paracaídas. También entregamos certificado de aeronavegabilidad.',
   },
   tandem: {
     title: 'Parapente en Bucaramanga',
@@ -197,6 +201,14 @@ export const es = {
       'Certificado de aeronavegabilidad',
       'Destrucción del material que ya no puede volar',
     ],
+    galleryTitle: 'Así trabajamos',
+    gallery: {
+      workshopLines: 'Revisión de líneas',
+      workshopRepair: 'Reparación del ala',
+      workshopFabric: 'Prueba de tela',
+      workshopReserve: 'Plegado de paracaídas',
+      workshopPanel: 'Corte de un panel',
+    },
     priceTitle: 'Cada vela es distinta',
     priceText: 'Cuéntanos la marca, el modelo y las horas de vuelo, y te decimos cómo traer tu equipo.',
   },

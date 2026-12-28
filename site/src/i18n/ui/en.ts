@@ -25,6 +25,7 @@ export const en: UiDictionary = {
     giftFlight: 'Gift this flight',
     seeSites: 'See all sites',
     seeFaq: 'See all questions',
+    seeWorkshop: 'Discover the workshop',
     more: 'Learn more',
     whatsapp: 'Message us on WhatsApp',
     askWhatsapp: 'Ask on WhatsApp',
@@ -110,6 +111,9 @@ export const en: UiDictionary = {
     giftText: 'For a birthday, an anniversary or just because. Choose the flight, add a message and we take care of the rest.',
     faqTitle: 'Before you fly',
     faqText: 'Another question? Message us on WhatsApp.',
+    workshopTitle: 'We look after your wing, too',
+    workshopText:
+      'At our Ruitoque workshop we inspect and repair wings, lines, harnesses and reserve parachutes. We also issue airworthiness certificates.',
   },
   tandem: {
     title: 'Paragliding in Bucaramanga',
@@ -198,6 +202,14 @@ export const en: UiDictionary = {
       'Airworthiness certificate',
       'Disposal of gear that can no longer fly',
     ],
+    galleryTitle: 'How we work',
+    gallery: {
+      workshopLines: 'Line inspection',
+      workshopRepair: 'Wing repair',
+      workshopFabric: 'Fabric test',
+      workshopReserve: 'Reserve packing',
+      workshopPanel: 'Cutting a panel',
+    },
     priceTitle: 'Every wing is different',
     priceText: 'Tell us the brand, model and flight hours, and we will explain how to bring us your gear.',
   },

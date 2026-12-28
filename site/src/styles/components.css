@@ -1523,6 +1523,53 @@ select.input {
   }
 }
 
+/* ==== Workshop photos: one large then pairs on phones, two then three on desktop ==== */
+
+.work-photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4) var(--space-2);
+}
+
+.work-photos img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.work-photos figure:first-child {
+  grid-column: span 2;
+}
+
+.work-photos figure:first-child img {
+  aspect-ratio: 1;
+}
+
+.work-photos figcaption {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--text-soft);
+}
+
+@media (min-width: 56rem) {
+  .work-photos {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: var(--space-5) var(--space-3);
+  }
+
+  .work-photos figure {
+    grid-column: span 2;
+  }
+
+  .work-photos figure:nth-child(-n + 2) {
+    grid-column: span 3;
+  }
+
+  .work-photos figure:nth-child(-n + 2) img {
+    aspect-ratio: 1;
+  }
+}
+
 /* ==== Gift card ==== */
 
 .gift {

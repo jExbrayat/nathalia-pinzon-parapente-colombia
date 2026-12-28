@@ -13,7 +13,13 @@ import paramotor from '@/assets/images/paramotor-sobre-bucaramanga.jpg';
 import infoTent from '@/assets/images/punto-de-informacion-carpa.jpg';
 import chicamocha from '@/assets/images/sitio-chicamocha-tandem.jpg';
 import flightSelfie from '@/assets/images/vuelo-selfi-atardecer-ruitoque.jpg';
+import workshopPanel from '@/assets/images/taller-corte-panel.jpg';
+import workshopReserve from '@/assets/images/taller-plegado-paracaidas.jpg';
+import workshopRepair from '@/assets/images/taller-reparacion-ala.jpg';
+import workshopFabric from '@/assets/images/taller-resistencia-tela.jpg';
+import workshopLines from '@/assets/images/taller-revision-lineas.jpg';
 import workshopSeam from '@/assets/images/taller-revision-costura.jpg';
+import workshopColors from '@/assets/images/taller-vela-multicolor.jpg';
 import workshopWing from '@/assets/images/taller-vela-extendida.jpg';
 import flightForest from '@/assets/images/vuelo-ruitoque-bosque-cenital.jpg';
 import flightOpenArms from '@/assets/images/vuelo-ruitoque-brazos-abiertos.jpg';
@@ -138,6 +144,33 @@ export const photos = {
   workshopWing: {
     src: workshopWing,
     alt: { es: 'Vela naranja y azul extendida en el taller', en: 'Orange and blue wing hung up in the workshop' },
+  },
+  workshopColors: {
+    src: workshopColors,
+    alt: {
+      es: 'Técnico con camiseta de Parapente Colombia frente a una vela multicolor colgada en el taller',
+      en: 'Technician in a Parapente Colombia shirt facing a multicolored wing hung in the workshop',
+    },
+  },
+  workshopLines: {
+    src: workshopLines,
+    alt: { es: 'Revisión de las líneas de una vela azul en el taller', en: 'Checking the lines of a blue wing in the workshop' },
+  },
+  workshopRepair: {
+    src: workshopRepair,
+    alt: { es: 'Panel turquesa reparado en una vela verde y amarilla', en: 'Repaired turquoise panel on a green and yellow wing' },
+  },
+  workshopFabric: {
+    src: workshopFabric,
+    alt: { es: 'Instrumento de medida sobre la tela de una vela', en: 'Measuring instrument on wing fabric' },
+  },
+  workshopReserve: {
+    src: workshopReserve,
+    alt: { es: 'Técnico pliega un paracaídas de emergencia naranja', en: 'Technician packing an orange reserve parachute' },
+  },
+  workshopPanel: {
+    src: workshopPanel,
+    alt: { es: 'Panel de tela verde fijado a la mesa de corte', en: 'Green fabric panel taped to the cutting table' },
   },
   workshopSeam: {
     src: workshopSeam,

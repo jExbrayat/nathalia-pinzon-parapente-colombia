@@ -111,5 +111,16 @@ const half = '(min-width: 56rem) 40vw, 100vw';
       <FaqList items={featuredFaq} locale={locale} />
     </div>
   </section>
+
+  <section class="section on-sky">
+    <div class="container split">
+      <figure class="split__media"><Photo id="workshopColors" locale={locale} sizes={half} /></figure>
+      <div class="stack">
+        <h2>{ui.home.workshopTitle}</h2>
+        <p class="lead">{ui.home.workshopText}</p>
+        <a class="btn btn--dark" href={localizedPath('workshop', locale)}>{ui.actions.seeWorkshop}</a>
+      </div>
+    </div>
+  </section>
   <JsonLd data={businessSchema(new URL('/', Astro.site), new URL('/og-default.jpg', Astro.site).href)} />
 </BaseLayout>
