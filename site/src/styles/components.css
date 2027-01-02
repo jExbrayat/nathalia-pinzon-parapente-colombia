@@ -1751,8 +1751,8 @@ select.input {
   }
 }
 
-/* Real postcards, fanned out. The front one invites you to make your own. */
-.postcards {
+/* Real gift cards, fanned out. The front one invites you to make your own. */
+.gift-fan {
   position: relative;
   display: block;
   width: 100%;
@@ -1760,7 +1760,7 @@ select.input {
   padding: 3.25rem 0.75rem 1.5rem;
 }
 
-.postcards canvas {
+.gift-fan canvas {
   display: block;
   width: 100%;
   aspect-ratio: 148 / 105;
@@ -1769,32 +1769,32 @@ select.input {
   transition: transform 240ms var(--ease);
 }
 
-.postcards canvas:nth-child(-n + 2) {
+.gift-fan canvas:nth-child(-n + 2) {
   position: absolute;
   top: 3.25rem;
   left: 0.75rem;
   width: calc(100% - 1.5rem);
 }
 
-.postcards canvas:nth-child(1) {
+.gift-fan canvas:nth-child(1) {
   transform: translate(-1%, -8%) rotate(-7deg) scale(0.94);
 }
 
-.postcards canvas:nth-child(2) {
+.gift-fan canvas:nth-child(2) {
   transform: translate(2%, -7%) rotate(6deg) scale(0.95);
 }
 
-.postcards canvas:nth-child(3) {
+.gift-fan canvas:nth-child(3) {
   position: relative;
   transform: rotate(-1.5deg);
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .postcards:hover canvas:nth-child(1) {
+  .gift-fan:hover canvas:nth-child(1) {
     transform: translate(-4%, -11%) rotate(-10deg) scale(0.94);
   }
 
-  .postcards:hover canvas:nth-child(2) {
+  .gift-fan:hover canvas:nth-child(2) {
     transform: translate(5%, -10%) rotate(9deg) scale(0.95);
   }
 }
@@ -1806,7 +1806,7 @@ select.input {
     align-items: center;
   }
 
-  .postcards {
+  .gift-fan {
     justify-self: end;
   }
 }
@@ -1863,7 +1863,7 @@ select.input {
 
 @media (min-width: 48rem) {
   .designs {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -1929,10 +1929,9 @@ select.input {
 
 .photo-editor canvas {
   display: block;
-  width: auto;
-  max-width: 100%;
-  height: clamp(7rem, 100vh - 14rem, 34rem);
-  aspect-ratio: 640 / 1050;
+  width: min(100%, clamp(7rem, 100vh - 14rem, 34rem) * 612 / 750);
+  height: auto;
+  aspect-ratio: 612 / 750;
   margin: var(--space-3) auto var(--space-4);
   cursor: grab;
   touch-action: none;
@@ -1968,7 +1967,7 @@ select.input {
   border-left: 1.5px solid var(--line-strong);
 }
 
-/* The postcard stays in view at the bottom of the screen while the form is filled in. */
+/* The gift card stays in view at the bottom of the screen while the form is filled in. */
 .gift-bar {
   --card-height: clamp(6rem, 19vh, 11.5rem);
   position: fixed;

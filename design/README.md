@@ -34,11 +34,12 @@ La palette s'inspire de [BGD](https://www.flybgd.com/), la marque des voiles de 
 | `--sky-strong` | `#8fdff7` | Survol sur fond clair |
 | `--sky-line` | `#7ccbe4` | Filets sur fond ciel |
 | `--teal` | `#007565` | Liens et petites informations |
+| `--red` | `#d0103a` | Carte cadeau novia o novio uniquement |
 | `--plum` | `#430c57` | Pied de page |
 | `--ink` | `#2a1033` | Titres et textes. Jamais de noir pur |
 | `--ink-soft` | `#5b4569` | Textes secondaires |
 
-Les couleurs des logos (WhatsApp, YouTube, Instagram…) ne changent jamais. Le tricolore jaune, bleu, rouge est réservé au filet du pied de page et aux dessins.
+Les couleurs des logos (WhatsApp, YouTube, Instagram…) ne changent jamais. Le tricolore jaune, bleu, rouge est réservé au filet du pied de page et à la carte cadeau familia.
 
 ### Dosage
 
@@ -54,6 +55,7 @@ Minimum 4,5:1 pour le texte. Combinaisons vérifiées :
 | Texte | Fond | Contraste |
 |---|---|---|
 | Blanc | Rose | 4,7 |
+| Blanc | Rouge | 5,5 |
 | Encre | Jaune | 12,0 |
 | Encre | Cyan | 8,8 |
 | Turquoise | Blanc | 5,6 |
@@ -71,7 +73,7 @@ Minimum 4,5:1 pour le texte. Combinaisons vérifiées :
 
 ## Formes et espace
 
-- Photos à angles droits, sans cadre ni ombre. Boutons, champs et fiches : coins à peine adoucis (4 px).
+- Photos à angles droits, sans cadre ni ombre, sauf sur la carte cadeau. Boutons, champs et fiches : coins à peine adoucis (4 px).
 - Ombre réservée aux objets posés sur la page, comme la carte cadeau.
 - Séparer avec des filets fins et de l'espace plutôt qu'avec des boîtes. Le cadre blanc est réservé aux fiches de l'équipe et aux formulaires.
 - Mobile d'abord. Toute zone cliquable fait au moins 44 × 44 px.
@@ -87,22 +89,28 @@ Minimum 4,5:1 pour le texte. Combinaisons vérifiées :
 
 ## Cartes cadeaux
 
-Carte postale A6 couchée : image à gauche, texte à droite, logo en timbre. Dessin dans `site/src/scripts/gift-card-canvas.ts`, couleurs lues dans `tokens.css`.
+![Cartes cadeaux](images/cartes-cadeaux.jpg)
 
-| Modèle | Côté texte | Côté image, sans photo |
+Format A6 couché. En haut, la même photo pour toutes : un tandem de dos, filtre bleu cyan, soleil couchant derrière la crête. En bas, un aplat de couleur avec le texte. Dessin dans `site/src/scripts/gift-card-canvas.ts`, couleurs lues dans `tokens.css`.
+
+| Modèle | Aplat | Éléments propres |
 |---|---|---|
-| Clásica | Jaune, rayons en points, encre | Ciel et montagnes, voile tricolore |
-| Cumpleaños | Rose, rayons en points, blanc | Jaune, ballons et fanions |
-| Novia o novio | Ciel, titre rose foncé | Rose, cœur blanc |
-| Parcero o parcera | Blanc, titre rose | Cyan, deux voiles, frise de chiva |
+| Clásica | Rose, texte blanc | Aucun |
+| Cumpleaños | Jaune, texte encre | Fanions et ballons |
+| Novia o novio | Rouge, texte blanc | Bande rose, cœurs, photo du client en cœur |
+| Parcero o parcera | Cyan, texte encre | Frise de chiva |
+| Familia | Turquoise, titre jaune, texte blanc | Liseré du drapeau colombien (jaune deux fois plus large) |
 
-- Sans photo du client : un dessin. Jamais la photo d'un inconnu.
-- Avec sa photo : bords droits, sans cadre ni ombre. Seule exception, la découpe en cœur.
+- Photo du client : en portrait, bord blanc et ombre, à cheval sur le paysage et l'aplat.
+- Sans photo du client : pas de cadre, le paysage reste seul et les noms passent à droite.
+- Pas de voile dessinée.
+- Jaune sur turquoise (3,9) : uniquement pour le grand titre.
+- La photo de fond (`site/src/assets/images/tarjeta-tandem-atardecer.jpg`) vient de Medellín et a été retouchée : filtre, soleil ajouté, marques effacées. À remplacer si l'agence fournit une photo équivalente prise à Ruitoque.
 
 ## Photos
 
 - De vraies photos de l'agence : passagers souriants, vol, paysages de Santander. Visages visibles.
-- Lumière naturelle, couleurs d'origine. Pas de filtre ni de texte incrusté.
+- Lumière naturelle, couleurs d'origine. Pas de filtre ni de texte incrusté, sauf le fond des cartes cadeaux.
 - Accord de la personne avant de publier. Toujours un texte alternatif en espagnol et en anglais.
 
 ## Ton
