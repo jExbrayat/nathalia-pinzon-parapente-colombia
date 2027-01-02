@@ -1,6 +1,6 @@
 /** Mode « ajuster la photo » : déplacer au doigt ou à la souris, zoomer à deux doigts, à la molette ou aux boutons. */
 import { requireElement } from './form-fields';
-import { CARD_HEIGHT } from './gift-card-canvas';
+import { PHOTO_VIEW } from './gift-card-canvas';
 
 /** Geste, en unités de la carte. `x` et `y` : point qui reste fixe pendant le zoom. */
 export interface Gesture {
@@ -71,8 +71,8 @@ export class PhotoEditor {
 
   private position({ clientX, clientY }: MouseEvent): { x: number; y: number } {
     const { left, top, height } = this.canvas.getBoundingClientRect();
-    const scale = CARD_HEIGHT / height;
-    return { x: (clientX - left) * scale, y: (clientY - top) * scale };
+    const scale = PHOTO_VIEW.h / height;
+    return { x: PHOTO_VIEW.x + (clientX - left) * scale, y: PHOTO_VIEW.y + (clientY - top) * scale };
   }
 
   private move(event: PointerEvent): void {

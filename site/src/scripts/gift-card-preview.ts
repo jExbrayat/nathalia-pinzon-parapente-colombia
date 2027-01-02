@@ -7,6 +7,7 @@ import {
   loadCardFonts,
   loadImage,
   moveCrop,
+  PHOTO_VIEW,
   type GiftCard,
   type Picture,
 } from './gift-card-canvas';
@@ -40,6 +41,7 @@ export class GiftCardPreview {
   private customPhoto?: Picture;
   private crop = DEFAULT_CROP;
   private logo?: Picture;
+  private background?: Picture;
   /** Une photo plus lente à lire ne doit pas remplacer un choix plus récent. */
   private photoRequest = 0;
 
@@ -107,6 +109,10 @@ export class GiftCardPreview {
         (logo) => (this.logo = logo),
         () => {},
       ),
+      loadImage(this.root.dataset.background ?? '').then(
+        (background) => (this.background = background),
+        () => {},
+      ),
     ]);
     this.render();
     for (const input of this.form.querySelectorAll<HTMLInputElement>('input[name="design"]')) this.renderThumbnail(input);
@@ -135,6 +141,7 @@ export class GiftCardPreview {
       flight: `${offerLabel} · ${seats} ${seats === 1 ? dataset.flight : dataset.flights}`,
       validity: dataset.validity ?? '',
       logo: this.logo,
+      background: this.background,
     };
   }
 
@@ -148,8 +155,8 @@ export class GiftCardPreview {
     const card = this.card(this.selected);
     card.photo = this.customPhoto;
     card.photoCrop = this.crop;
+    if (canvas === this.editor.canvas) return drawGiftCard(canvas, card, PHOTO_VIEW);
     drawGiftCard(canvas, card);
-    if (canvas === this.editor.canvas) return;
     const { title, message, flight } = card;
     const recipient = card.recipient && `${card.recipientLabel} ${card.recipient}`;
     const sender = card.sender && `${card.senderLabel} ${card.sender}`;
