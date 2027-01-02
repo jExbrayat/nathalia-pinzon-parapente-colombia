@@ -1,7 +1,7 @@
 /** Modèles de carte cadeau : textes. Le dessin est dans src/scripts/gift-card-canvas.ts. */
 import type { Localized } from '@/i18n/locales';
 
-export type GiftDesignId = 'classic' | 'birthday' | 'love' | 'friend';
+export type GiftDesignId = 'classic' | 'birthday' | 'love' | 'friend' | 'family';
 
 export interface GiftDesign {
   id: GiftDesignId;
@@ -48,6 +48,15 @@ export const giftDesigns: readonly GiftDesign[] = [
     message: {
       es: 'Nada de excusas, parce: el vuelo va por mi cuenta. ¡Hágale sin miedo!',
       en: 'No excuses, parce: this flight is on me. Just go for it!',
+    },
+  },
+  {
+    id: 'family',
+    name: { es: 'Para la familia', en: 'For the family' },
+    title: { es: '¡La familia también vuela!', en: 'Family flies too!' },
+    message: {
+      es: 'Siempre nos cuidas desde la tierra. Hoy te toca a ti volar.',
+      en: 'You’ve always looked after us from the ground. Now it’s your turn to fly.',
     },
   },
 ];

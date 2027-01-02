@@ -1,6 +1,7 @@
 ---
 /** Aperçu de la carte, toujours visible en bas de l'écran, et sa vue agrandie. */
 import { getImage } from 'astro:assets';
+import background from '@/assets/images/tarjeta-tandem-atardecer.jpg';
 import logo from '@/assets/images/logo-parapente-colombia-letras.png';
 import { getUi } from '@/i18n';
 import type { Locale } from '@/i18n/locales';
@@ -10,12 +11,14 @@ interface Props {
 }
 const { gift } = getUi(Astro.props.locale);
 const { src } = await getImage({ src: logo, width: 420 });
+const { src: backgroundSrc } = await getImage({ src: background, width: 1480 });
 ---
 <section
   class="gift-bar"
   aria-labelledby="gift-preview-title"
   data-gift-preview
   data-logo={src}
+  data-background={backgroundSrc}
   data-to={gift.to}
   data-from={gift.from}
   data-flight={gift.flight}

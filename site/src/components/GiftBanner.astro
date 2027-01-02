@@ -1,6 +1,7 @@
 ---
-/** Accès à la carte cadeau : trois vraies cartes postales, celle de devant invite à la personnaliser. */
+/** Accès à la carte cadeau : trois vraies cartes, celle de devant invite à la personnaliser. */
 import { getImage } from 'astro:assets';
+import background from '@/assets/images/tarjeta-tandem-atardecer.jpg';
 import logo from '@/assets/images/logo-parapente-colombia-letras.png';
 import { giftDesigns, type GiftDesignId } from '@/data/gift-cards';
 import { getUi } from '@/i18n';
@@ -14,6 +15,7 @@ const { locale } = Astro.props;
 const ui = getUi(locale);
 const { gift } = ui;
 const { src } = await getImage({ src: logo, width: 420 });
+const { src: backgroundSrc } = await getImage({ src: background, width: 1110 });
 const href = localizedPath('gift', locale);
 
 const blank = { message: '', recipient: '', sender: '', flight: '', validity: '' };
@@ -38,7 +40,7 @@ const cards = [
       <a class="btn btn--dark" href={href}>{ui.actions.gift}</a>
     </div>
     {/* Le bouton mène déjà à la même page : ce lien illustré est ignoré par les lecteurs d'écran. */}
-    <a class="postcards" href={href} aria-hidden="true" tabindex="-1" data-postcards data-logo={src}>
+    <a class="gift-fan" href={href} aria-hidden="true" tabindex="-1" data-gift-fan data-logo={src} data-background={backgroundSrc}>
       {cards.map((card) => <canvas width="1110" height="788" data-card={JSON.stringify(card)}></canvas>)}
     </a>
   </div>
